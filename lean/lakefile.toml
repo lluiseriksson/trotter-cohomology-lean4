@@ -1,0 +1,6 @@
+name = "TrotterCohomology"
+version = "1.0.0"
+defaultTargets = ["TrotterCohomology"]
+
+[[lean_lib]]
+name = "TrotterCohomology"

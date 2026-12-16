@@ -1,0 +1,911 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.35cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\urlstyle{tt}
+\emergencystretch=1.2em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Graph Cohomology of First-Order Trotter Error Interference: Linear-Gauge Obstructions, Minimax Cycle-Packing Constants, and Boundary-Dressed Second-Order Upgrades},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\Id}{I}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\spec}{\sigma}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dH}{\mathrm{d}_{\mathrm{H}}}
+\newcommand{\spanNorm}[1]{\|#1\|_{\mathrm{span}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Lie}{\mathcal{L}}
+
+\title{\bfseries Graph Cohomology of First-Order Trotter Error Interference:\\
+Exact Linear-Gauge Obstructions, Minimax Cycle-Packing Constants,\\
+and Non-Perturbative Boundary-Dressed Upgrades}
+
+\author{Lluis Eriksson\\[4pt]
+\normalsize Independent Researcher, \"Ostersund, Sweden\\
+\normalsize \texttt{editor@airr.science}}
+
+\date{December 16, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+First-order Lie--Trotter product formulas $S_1(\tau)^r = (e^{-i\tau H_L}\cdots e^{-i\tau H_1})^r$ ($\tau = t/r$) often exhibit much smaller simulation errors than predicted by standard step-by-step triangle-inequality bounds. For two-term decompositions ($L=2$), Layden (2022) explained this destructive interference via the exact conjugation $S_1(\tau)^r = e^{-i\frac{\tau}{2}H_2} S_2^{\mathrm{rev}}(\tau)^r e^{i\frac{\tau}{2}H_2}$, reducing the $O(t^2/r)$ bulk error to a non-accumulating $O(t/r)$ boundary term plus $O(t^3/r^2)$. For general multi-term Hamiltonians ($L \ge 3$), however, a non-perturbative theory characterizing when linear gauge transformations eliminate first-order bulk drift---and quantifying the irreducible residual when they cannot---has remained open.
+
+Here we establish a graph-cohomological theory of first-order Trotter error interference for any $L$-term Hermitian decomposition $H = \sum_{k=1}^L H_k$ with weighted non-commutativity graph $G = (V,E,w)$ ($w_{jk} = \|[H_j,H_k]\|$) and term ordering $\pi$. First, using a self-contained numerical-range proof of the sharp unitary-arc commutator bound $\|[e^{iA},V]\| \le 2\sin(\min(\pi/2, \spanNorm{A}/2))$, we derive a non-perturbative Duhamel bulk--boundary decomposition of $S_1(t/r)^r$ under any linear gauge $K(c) = \sum_{m=1}^L c_m H_m$, separating a non-accumulating boundary term from a gauge-reduced bulk drift $D_1(c) = \sum_{j<k}(\frac{1}{2}-(c_k-c_j))[H_k,H_j]$ and an explicit double-commutator $O(t^3/r^2)$ remainder $\alpha_3(H,c)$. Second, we prove that $D_1(c)$ vanishes identically in the graph Lie algebra if and only if the ordering $1$-cochain $\omega_\pi$ is exact ($[\omega_\pi]=0 \in H^1(G;\mathbb{R})$), yielding a sharp topological trichotomy: every ordering on a forest ($b_1(G)=0$) has zero bulk drift; every bipartite graph admits a zero-drift ordering of oscillation $\frac{1}{2}$ (recovering Layden's $L=2$ identity); and every non-bipartite graph suffers a $\mathbb{Z}_2$ odd-cycle parity obstruction ($[\omega_\pi]\neq 0$ for every $\pi$), which we realize on $\mathbb{C}^2$ via $H = \lambda_1 X + \lambda_2 Y + \lambda_3 Z$ with exact Floquet shift $-\lambda_1\lambda_2\lambda_3 \tau/E$, where our closed-form linear gauge $c^*$ globally minimizes $\|D_1(c)\|$ over $\mathbb{R}^3$ without diagonalizing $H$. Third, we establish exact primal--dual formulas for all three gauge-residual norms: $\ell_1$ circulation duality with $\Phi_1^*(K_L,\mathbf{1}) = \frac{1}{2}\lfloor(L-1)^2/4\rfloor$ (certified by an explicit integer Toeplitz circulation in $\{-1,0,+1\}$) and $\Phi_1^*(K_3,w) = \frac{1}{2}\min(w_{12},w_{23},w_{13})$; exact $\ell_\infty$ cycle-imbalance minimax $\Phi_\infty^*(G;\pi) = \max_C |n_+(C)-n_-(C)|/(2|C|)$ giving $\Phi_\infty^*(K_L) = (L-2)/(2L)$; and exact $\ell_2$ Hodge projection $\Phi_2^*(K_L,\mathbf{1})^2 = (L-1)(L-2)/24$. Fourth, we prove an exact open-chain vs.\ periodic-ring dichotomy and show that single-step product boundary dressing $G_{\mathrm{prod}}(\tau;c) S_1(\tau)^r G_{\mathrm{prod}}(\tau;c)^*$ ($O(1)$ step overhead independent of $r$) upgrades arbitrary-ordering open-chain/forest $S_1(\tau)^r$ (including sequential staircases, subject to $O(m^2)$/$O(m^3)$ system-size prefactors) to $O(1/r^2)$ scaling while tightening non-bipartite $2\mathrm{D}$ honeycomb ($L=3$ commuting), $2\mathrm{D}$ square ($L=4$ commuting), and $1\mathrm{D}$ $J_1$--$J_2$ ($3$-block) drift constants by $3.0\times$--$9.5\times$ and finite-$r$ bounds by $2.7\times$--$6.3\times$. All exact symbolic identities, $75$-digit interval tables, spin-chain exact diagonalization benchmarks, and $36$ pure-\texttt{Init} Lean~4.36.0 combinatorial and algebraic theorems are archived in an open MIT repository.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Simulating real-time quantum many-body dynamics $U(t) = e^{-itH}$ for a local Hamiltonian $H = \sum_{k=1}^L H_k$ via Trotter--Suzuki product formulas~\cite{Trotter1959,Strang1968,Suzuki1991,Lloyd1996,HatanoSuzuki2005} remains a cornerstone of digital quantum simulation and numerical time evolution. The modern commutator-scaling theory of Childs, Su, Tran, Wiebe, and Zhu~\cite{CSTWZ2021} replaced loose Baker--Campbell--Hausdorff (BCH) norm estimates with tight additive bounds expressed directly in terms of nested commutators. For the first-order Lie--Trotter formula
+\begin{equation}
+  \label{eq:S1-def}
+  S_1(\tau) := e^{-i\tau H_L}\cdots e^{-i\tau H_2} e^{-i\tau H_1} = \prod_{k=L}^{1} e^{-i\tau H_k},
+  \qquad \tau := \frac{t}{r} > 0,
+\end{equation}
+single-step variation-of-parameters yields $\|S_1(\tau) - e^{-i\tau H}\| \le \frac{\tau^2}{2}\sum_{1\le j<k\le L}\|[H_j,H_k]\|$, and standard submultiplicativity (triangle inequality) over $r$ steps gives
+\begin{equation}
+  \label{eq:childs-S1}
+  \bigl\|S_1(t/r)^r - e^{-itH}\bigr\| \le \frac{t^2}{2r}\sum_{1\le j<k\le L}\|[H_j,H_k]\|.
+\end{equation}
+
+Yet empirical errors of $S_1(t/r)^r$ are frequently far smaller than~\eqref{eq:childs-S1}, exhibiting \emph{destructive error interference} across steps. Tran, Chu, Su, Gorshkov, and Childs~\cite{TCSGC2020} proved sublinear error accumulation in $1\mathrm{D}$ bipartite lattice simulations using Lieb--Robinson and commutator arguments. Subsequently, Layden~\cite{Layden2022} gave a transparent explanation for any two-term decomposition $H = H_1 + H_2$ ($L=2$): noting the exact identity
+\begin{equation}
+  \label{eq:layden-L2}
+  S_1(\tau)^r = (e^{-i\tau H_2}e^{-i\tau H_1})^r
+  = e^{-i\frac{\tau}{2}H_2}\bigl(e^{-i\frac{\tau}{2}H_2}e^{-i\tau H_1}e^{-i\frac{\tau}{2}H_2}\bigr)^r e^{i\frac{\tau}{2}H_2}
+  = e^{-i\frac{\tau}{2}H_2}\, S_2^{\mathrm{rev}}(\tau)^r\, e^{i\frac{\tau}{2}H_2},
+\end{equation}
+first-order Trotter on two terms is unitarily conjugate to second-order Strang splitting~\cite{Strang1968,JahnkeLubich2000}, so its $O(\tau)$ error is purely a non-accumulating boundary conjugation rather than an $O(t^2/r)$ bulk drift. More recently, Chen~\cite{Chen2025} introduced \emph{commutant decomposition} to split the exact Floquet effective error $E_p(\tau) = E_p^\parallel + E_p^\perp$ into a commuting (time-accumulating) component and an orthogonal (bounded) component, generalizing Floquet micromotion kick operators~\cite{GoldmanDalibard2014}; evaluating $E_p^\parallel$ and the exact kick generator $\operatorname{ad}_H^{-1}(E_p^\perp)$ in that framework requires the spectral decomposition of the full many-body Hamiltonian $H$ to project onto its commutant and invert $\operatorname{ad}_H$ on its orthogonal complement. In a complementary direction, Liu, Wei, Foss-Feig, Gorshkov, and Childs~\cite{LWFGC2026} recently formulated ordering-aware bounds for higher-order ($p\ge 2$) geometrically local product formulas via minimum-mean cycles on de Bruijn graphs.
+
+This raises three concrete mathematical questions for general multi-term Hamiltonians ($L \ge 3$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+  \item \emph{Characterization of linear-gauge interference:} For which interaction graphs $G$ and term orderings $\pi$ can a gap-free \emph{linear} gauge generator $K(c) = \sum_{m=1}^L c_m H_m$ eliminate the $O(t^2/r)$ bulk drift of $S_1(t/r)^r$ identically in the graph Lie algebra?
+  \item \emph{Exact irreducible linear-gauge constants:} When a graph obstruction prevents exact cancellation (e.g., triangles, odd cycles, $2\mathrm{D}$ honeycomb/square/triangular bond partitions, or frustrated $1\mathrm{D}$ $J_1$--$J_2$ splittings), what are the exact sharp $\ell_1$, $\ell_\infty$, and $\ell_2$ constants achievable by linear gauges, and when do they match the true Floquet drift?
+  \item \emph{Non-perturbative boundary dressing:} Can the boundary conjugation be realized non-perturbatively at finite $(\tau,r)$ with explicit double-commutator remainders and single-step product-form boundary dressing?
+\end{enumerate}
+
+We answer all three questions within the class of linear gauges $K(c) = \sum_{m=1}^L c_m H_m$ by showing that first-order linear-gauge error interference is governed by the \emph{first cohomology group $H^1(G;\mathbb{R})$} of the non-commutativity graph $G$.
+
+\subsection{Global Setup and Notation}
+\label{sec:setup}
+
+Throughout this paper, $\Hilb$ denotes a finite-dimensional complex Hilbert space (the norm inequalities in Theorems~\ref{thm:duhamel} and~\ref{thm:dressing} extend to bounded Hermitian operators on separable Hilbert spaces via Weyl approximate-eigenvector sequences and spectral measures, with $\spanNorm{A} := \sup\spec(A) - \inf\spec(A)$), $\|\cdot\| := \|\cdot\|_{2\to 2}$ denotes the operator (spectral) norm, and for any Hermitian operator $A$ we denote its spectral span by $\spanNorm{A} := \lambda_{\max}(A) - \lambda_{\min}(A)$. We fix a decomposition $H = \sum_{k=1}^L H_k$ into $L \ge 2$ Hermitian operators $H_k = H_k^*$ ordered by $1 < 2 < \dots < L$ (representing an arbitrary ordering $\pi \in S_L$ after relabeling). Let $G = (V, E)$ be the simple undirected \emph{non-commutativity graph} with vertex set $V = \{1,\dots,L\}$ and edge $\{j,k\}\in E$ if and only if $[H_j,H_k] \neq 0$, equipped with positive edge weights $w_{jk} := \|[H_j,H_k]\| > 0$. The ordering $1 < \dots < L$ induces an acyclic orientation of $G$ directing each edge $\{j,k\}\in E$ with $j < k$ as $e = (j \to k)$. We define the \emph{ordering $1$-cochain} $\omega_\pi \in C^1(G;\mathbb{R})$ by $\omega_\pi(j \to k) = \frac{1}{2}$ (and $\omega_\pi(k \to j) = -\frac{1}{2}$).
+
+For any real potential (gauge vector) $c = (c_1,\dots,c_L) \in \mathbb{R}^L$, we define its coboundary $(d_0 c)(j \to k) := c_k - c_j$, oscillation $\osc(c) := \max_k c_k - \min_k c_k$, Hermitian gauge generator $K(c) := \sum_{m=1}^L c_m H_m$, exponential unitary gauge $G_{\exp}(\tau;c) := e^{i\tau K(c)}$, gauge-conjugated step $\widetilde{S}_1(\tau;c) := G_{\exp}(\tau;c)\, S_1(\tau)\, G_{\exp}(\tau;c)^*$, and \emph{gauge-reduced first-order drift operator}
+\begin{equation}
+  \label{eq:D1-def}
+  D_1(c) := \frac{1}{2}\sum_{1\le j<k\le L}[H_k,H_j] - [K(c), H]
+  = \sum_{\substack{1\le j<k\le L\\ \{j,k\}\in E}}\Bigl(\frac{1}{2} - (c_k - c_j)\Bigr)[H_k, H_j].
+\end{equation}
+We also define $H_{>j} := \sum_{k=j+1}^L H_k$ and the explicit double-commutator constant
+\begin{equation}
+  \label{eq:alpha3-def}
+  \begin{aligned}
+  \alpha_3(H, c) :={}& \frac{1}{6}\bigl\|[K(c),[K(c),H]]\bigr\|
+  + \sum_{k=1}^L\Bigl(\frac{1}{6}\bigl\|[H_k,[H_k,K(c)]]\bigr\| + \frac{1}{3}\sum_{\ell=1}^{k-1}\bigl\|[H_\ell,[H_k,K(c)]]\bigr\|\Bigr)\\
+  &+ \sum_{j=1}^{L-1}\Bigl(\frac{1}{6}\bigl\|[H_j,[H_j,H_{>j}]]\bigr\| + \frac{1}{3}\sum_{\ell=1}^{j-1}\bigl\|[H_\ell,[H_j,H_{>j}]]\bigr\|\Bigr).
+  \end{aligned}
+\end{equation}
+
+\subsection{Statements of the Main Theorems}
+\label{sec:main-results}
+
+\begin{theorem}[Sharp Unitary-Arc Bound and Non-Perturbative Bulk--Boundary Decomposition]
+\label{thm:duhamel}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Sharp spectral-arc commutator bound.)} For every Hermitian operator $A$ on $\Hilb$ and every unitary operator $V$ on $\Hilb$,
+  \begin{equation}
+    \label{eq:arc-bound}
+    \bigl\|[e^{iA}, V]\bigr\| = \bigl\|e^{iA} V e^{-iA} - V\bigr\|
+    \le 2\sin\!\Bigl(\min\!\Bigl(\frac{\pi}{2},\, \frac{\spanNorm{A}}{2}\Bigr)\Bigr)
+    \le \min\bigl(2,\, \spanNorm{A}\bigr).
+  \end{equation}
+  Equality holds in the first inequality for every $\Delta \in [0,\pi]$ on $\mathbb{C}^2$ with $A = \frac{\Delta}{2}\sigma_z$ and $V = \sigma_x$.
+  \item \emph{(Non-perturbative bulk--boundary bound.)} For every decomposition $H = \sum_{k=1}^L H_k$, every $t > 0$, $r \in \mathbb{Z}_{\ge 1}$ ($\tau = t/r$), and every gauge $c \in \mathbb{R}^L$,
+  \begin{align}
+    \label{eq:conj-step}
+    \bigl\|\widetilde{S}_1(\tau;c)^r - e^{-itH}\bigr\|
+    &\le \frac{t^2}{r}\bigl\|D_1(c)\bigr\| + \frac{t^3}{r^2}\alpha_3(H, c),\\
+    \label{eq:raw-bulk-boundary}
+    \bigl\|S_1(\tau)^r - e^{-itH}\bigr\|
+    &\le 2\sin\!\Bigl(\min\!\Bigl(\frac{\pi}{2},\, \frac{t}{2r}\spanNorm{K(c)}\Bigr)\Bigr)
+       + \frac{t^2}{r}\bigl\|D_1(c)\bigr\| + \frac{t^3}{r^2}\alpha_3(H, c).
+  \end{align}
+  \item \emph{(Boundary-free Floquet spectrum bound.)} Let $\dH(\spec(U),\spec(V))$ denote the Hausdorff distance between the spectra of unitaries $U,V$ in $\mathbb{C}$. For every $\tau > 0$ and $c \in \mathbb{R}^L$,
+  \begin{equation}
+    \label{eq:floquet-spec}
+    \dH\bigl(\spec(S_1(\tau)),\, \spec(e^{-i\tau H})\bigr)
+    \le \tau^2 \bigl\|D_1(c)\bigr\| + \tau^3 \alpha_3(H, c).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+The boundary term in~\eqref{eq:raw-bulk-boundary} scales as $O(t/r)$ (non-accumulating in $r$ at fixed $\tau$, and independent of $t$ for fixed $\tau = t/r$ since $\tau\spanNorm{K(c)}$ has no factor of $r$), whereas the bulk drift scales as $O(t^2/r)$. Whenever $D_1(c) = 0$, the entire bulk error drops to $O(t^3/r^2)$ and the Floquet spectrum matches $e^{-i\tau H}$ to $O(\tau^3)$ (quasi-energies accurate to $O(\tau^2)$).
+
+\begin{theorem}[Graph-Cohomology Characterization and Exact $\mathfrak{su}(2)$ Realization]
+\label{thm:cohomology}
+Let $\Lie_G = \bigoplus_{d\ge 1}\Lie_G^{(d)}$ be the free Lie algebra on generators $x_1,\dots,x_L$ quotiented by the graph commutation relations $[x_j,x_k] = 0$ for $\{j,k\}\notin E$, and let $D_1^{\mathrm{free}}(c) := \sum_{\{j,k\}\in E,\, j<k}(\frac{1}{2}-(c_k-c_j))[x_k,x_j] \in \Lie_G^{(2)}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Exact cohomological criterion.)} There exists $c \in \mathbb{R}^L$ with $D_1^{\mathrm{free}}(c) = 0$ if and only if $[\omega_\pi] = 0 \in H^1(G;\mathbb{R})$, equivalently if and only if every simple cycle $C$ of $G$ is \emph{balanced} under $\pi$:
+  \begin{equation}
+    \label{eq:cycle-balanced}
+    I_\pi(C) := n_+(C) - n_-(C) = 0,
+  \end{equation}
+  where $n_+(C)$ and $n_-(C)$ count the edges of $C$ oriented forward and backward relative to a chosen traversal of $C$.
+  \item \emph{(Topological trichotomy.)}
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+    \item \emph{Forests ($b_1(G)=0$):} $[\omega_\pi] = 0$ for \emph{every} ordering $\pi \in S_L$. On each connected component $T$, the exact potential $c_\pi$ is unique up to an additive constant, and its oscillation equals $\osc(c_\pi|_T) = \frac{1}{2}\max_{u,v\in T}|\mathrm{net}_\pi(P_{u\to v})|$, where $\mathrm{net}_\pi(P_{u\to v})$ is the signed forward-minus-backward edge sum along the unique tree path $P_{u\to v}$.
+    \item \emph{Bipartite graphs with cycles ($\chi(G)=2$, $b_1(G)\ge 1$):} There exists an ordering $\pi$ (placing one bipartition class $V_1$ before $V_2$) with $[\omega_\pi]=0$ and minimal oscillation $\osc(c_\pi) = \frac{1}{2}$ (via $c|_{V_1}=0$, $c|_{V_2}=\frac{1}{2}$). However, non-balanced orderings exist on every simple even cycle $C_{2q}$ ($q\ge 2$; e.g., cyclic ordering $1<\dots<2q$ gives $|I_\pi(C_{2q})|=2q-2 > 0$).
+    \item \emph{Non-bipartite graphs ($\chi(G)\ge 3$):} Every ordering $\pi \in S_L$ satisfies $[\omega_\pi] \neq 0 \in H^1(G;\mathbb{R})$, because every odd cycle $C_{2q+1}$ satisfies $I_\pi(C_{2q+1}) \equiv 1 \pmod 2$, so $\sum_{e\in C_{2q+1}}\omega_\pi(e) \in \mathbb{Z} + \frac{1}{2}$ never vanishes.
+  \end{enumerate}
+  \item \emph{(Exact $\mathfrak{su}(2)$ realization and closed-form commutant matching on $K_3$.)} Let $H = \lambda_1 X + \lambda_2 Y + \lambda_3 Z$ on $\mathbb{C}^2$ with positive couplings $\lambda_1,\lambda_2,\lambda_3 > 0$, energy scale $E := (\lambda_1^2+\lambda_2^2+\lambda_3^2)^{1/2}$, and step $S_1(\tau) = e^{-i\tau \lambda_3 Z} e^{-i\tau \lambda_2 Y} e^{-i\tau \lambda_1 X}$. Then:
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+    \item The eigenvalues $e^{\pm i\tau E_{\mathrm{eff}}(\tau)}$ of $S_1(\tau)$ satisfy the exact identity
+    \begin{equation}
+      \label{eq:su2-trace}
+      \cos\bigl(\tau E_{\mathrm{eff}}(\tau)\bigr) = \frac{1}{2}\Tr\bigl(S_1(\tau)\bigr)
+      = \cos(\tau\lambda_1)\cos(\tau\lambda_2)\cos(\tau\lambda_3)
+      + \sin(\tau\lambda_1)\sin(\tau\lambda_2)\sin(\tau\lambda_3),
+    \end{equation}
+    which yields the irreducible first-order Floquet quasi-energy shift
+    \begin{equation}
+      \label{eq:su2-shift}
+      E_{\mathrm{eff}}(\tau) = E - \frac{\lambda_1\lambda_2\lambda_3}{E}\,\tau + O(\tau^2) \qquad (\tau \to 0^+).
+    \end{equation}
+    Consequently, no unitary conjugation (linear or nonlinear) can remove the $O(t^2/r)$ bulk error of $S_1(t/r)^r$.
+    \item The explicit linear gauge
+    \begin{equation}
+      \label{eq:su2-cstar}
+      c^* = \Bigl(0,\; \frac{\lambda_1^2 + \lambda_2^2}{2E^2},\; \frac{\lambda_1^2 + 2\lambda_2^2 + \lambda_3^2}{2E^2}\Bigr)
+    \end{equation}
+    satisfies $D_1(c^*) = -\frac{i\lambda_1\lambda_2\lambda_3}{E^2}\, H$, strictly parallel to $H$, and \emph{globally minimizes $\|D_1(c)\|$ over all $c \in \mathbb{R}^3$}:
+    \begin{equation}
+      \label{eq:su2-exact-match}
+      \min_{c\in\mathbb{R}^3}\bigl\|D_1(c)\bigr\|
+      = \bigl\|D_1(c^*)\bigr\|
+      = \frac{\lambda_1\lambda_2\lambda_3}{E}
+      = \lim_{\tau\to 0^+}\frac{\bigl|E_{\mathrm{eff}}(\tau) - E\bigr|}{\tau},
+    \end{equation}
+    matching the exact commutant projection~\cite{Chen2025} in closed form without diagonalizing $H$. At $\lambda_1=\lambda_2=\lambda_3=1$, this improves the standard constant~\eqref{eq:childs-S1} by the exact factor $3\sqrt{3} \approx 5.196$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Next we define the gauge-dependent $\ell_1$ drift functional $\Phi_1(c) := \sum_{\{j,k\}\in E,\, j<k} w_{jk}|\frac{1}{2} - (c_k - c_j)|$ (so $\Phi_1(0) = \frac{1}{2}\sum_{\{j,k\}\in E} w_{jk}$ is the standard constant in~\eqref{eq:childs-S1}) and determine the exact sharp linear-gauge constants for all three canonical norms of the cochain residual $\omega_\pi - d_0 c$ on arbitrary weighted non-commutativity graphs $G = (V,E,w)$:
+\begin{align}
+  \label{eq:phi1-def}
+  \Phi_1^*(G,w;\pi) &:= \min_{c\in\mathbb{R}^L} \Phi_1(c)
+  = \min_{c\in\mathbb{R}^L} \sum_{\substack{\{j,k\}\in E\\ j<k}} w_{jk}\left|\frac{1}{2} - (c_k - c_j)\right|,\\
+  \label{eq:phiinf-def}
+  \Phi_\infty^*(G;\pi) &:= \min_{c\in\mathbb{R}^L} \max_{\substack{\{j,k\}\in E\\ j<k}} \left|\frac{1}{2} - (c_k - c_j)\right|,\\
+  \label{eq:phi2-def}
+  \Phi_2^*(G,w;\pi) &:= \min_{c\in\mathbb{R}^L} \left(\sum_{\substack{\{j,k\}\in E\\ j<k}} w_{jk}\Bigl(\frac{1}{2} - (c_k - c_j)\Bigr)^2\right)^{\!1/2}.
+\end{align}
+Notice that $\|D_1(c)\| \le \Phi_1(c)$, so $\Phi_1^*(G,w;\pi)$ directly replaces $\Phi_1(0)$ inside~\eqref{eq:conj-step}--\eqref{eq:floquet-spec}, while $\Phi_\infty^*$ controls the uniform worst-pair coefficient and $\Phi_2^*$ gives the unique Hodge-harmonic residual.
+
+\begin{theorem}[Exact Primal--Dual Theory of Linear-Gauge Trotter Constants]
+\label{thm:minimax}
+Let $G = (V,E,w)$ be a weighted non-commutativity graph ($w_e > 0$) with ordering $\pi$, and let $d_0^* : C^1(G;\mathbb{R}) \to C^0(G;\mathbb{R})$ denote the Euclidean adjoint of $d_0$, namely
+\begin{equation}
+  \label{eq:d0star-def}
+  (d_0^* f)(v) := \sum_{j<v:\,\{j,v\}\in E} f(j\to v) - \sum_{k>v:\,\{v,k\}\in E} f(v\to k).
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{($\ell_1$ circulation duality and exact $K_L$ / weighted-$K_3$ constants.)} Strong linear-programming (optimal-tension/circulation~\cite{Rockafellar1984,Schrijver2003}) duality yields the exact maximum-circulation identity
+  \begin{equation}
+    \label{eq:phi1-dual}
+    \Phi_1^*(G,w;\pi) = \max\Bigl\{\frac{1}{2}\sum_{e\in E} f(e) : f \in \ker(d_0^*),\; |f(e)| \le w_e\ \forall e\in E\Bigr\}.
+  \end{equation}
+  In particular:
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+    \item On the unit-weighted complete graph $K_L$ ($L \ge 2$),
+    \begin{equation}
+      \label{eq:phi1-KL}
+      \Phi_1^*(K_L, \mathbf{1}) = \frac{1}{2}\left\lfloor\frac{(L-1)^2}{4}\right\rfloor
+      = \frac{1}{2}\left(\binom{\lfloor L/2\rfloor}{2} + \binom{\lceil L/2\rceil}{2}\right),
+    \end{equation}
+    attained by the balanced Max-Cut step potential $c_k = 0$ ($k \le \lfloor L/2\rfloor$), $c_k = \frac{1}{2}$ ($k > \lfloor L/2\rfloor$) with $\osc(c) = \frac{1}{2}$, and certified by an explicit integer Toeplitz circulation $f^* \in \{-1,0,+1\}^E$. Relative to $\Phi_1(0) = \frac{L(L-1)}{4}$, this yields a factor $\infty$ at $L=2$, $3.000\times$ at $L\in\{3,4\}$, $2.500\times$ at $L\in\{5,6\}$, and $\ge 2.000\times$ for all $L\ge 3$.
+    \item On any weighted triangle $K_3$ with edge weights $(w_{12}, w_{23}, w_{13}) \in \mathbb{R}_{>0}^3$,
+    \begin{equation}
+      \label{eq:phi1-K3w}
+      \Phi_1^*\bigl(K_3, (w_{12}, w_{23}, w_{13})\bigr) = \frac{1}{2}\min(w_{12}, w_{23}, w_{13}),
+    \end{equation}
+    attained respectively by $c = (0,0,\frac{1}{2})$ when $w_{12}$ is minimal ($\osc = \frac{1}{2}$), by $c = (0,\frac{1}{2},\frac{1}{2})$ when $w_{23}$ is minimal ($\osc = \frac{1}{2}$), and by $c = (0,\frac{1}{2},1)$ when $w_{13}$ is minimal ($\osc = 1$).
+    \item On any unit-weighted cycle $C_n$ ($n \ge 3$) with ordering imbalance $I_\pi = n_+ - n_-$,
+    \begin{equation}
+      \label{eq:phi1-Cn}
+      \Phi_1^*(C_n, \mathbf{1}; \pi) = \frac{|I_\pi|}{2}.
+    \end{equation}
+  \end{enumerate}
+  \item \emph{($\ell_\infty$ exact cycle-imbalance minimax theorem.)} For every graph $G$ and ordering $\pi$,
+  \begin{equation}
+    \label{eq:phiinf-exact}
+    \Phi_\infty^*(G;\pi) = \max_{C \text{ simple cycle of } G} \frac{|n_+(C) - n_-(C)|}{2|C|},
+  \end{equation}
+  with the convention $\max_\emptyset = 0$ for forests. Consequently, for every $L \ge 2$,
+  \begin{equation}
+    \label{eq:phiinf-KL}
+    \Phi_\infty^*(K_L) = \frac{L - 2}{2L} = \frac{1}{2} - \frac{1}{L},
+  \end{equation}
+  attained by the uniform ramp $c_k^{(\infty)} = (k-1)/L$. For an odd cycle $C_{2q+1}$ ($q\ge 1$), $\min_\pi \Phi_\infty^*(C_{2q+1};\pi) = \frac{1}{2(2q+1)}$ (alternating ordering) vs.\ $\max_\pi \Phi_\infty^*(C_{2q+1};\pi) = \frac{2q-1}{2(2q+1)}$ (cyclic staircase).
+  \item \emph{($\ell_2$ Hodge projection and exact $K_L$ / $C_n$ formulas.)} The unique (up to additive constants per component) $\ell_2$-optimal potential (as in graph HodgeRank~\cite{JLYY2011,Lim2020}) satisfies the weighted graph-Laplacian normal equations $L_{G,w} c^{(2)} = \frac{1}{2}\delta_\pi$, where $L_{G,w} = d_0^* W d_0$ and $\delta_\pi(v) := \sum_{u<v:\,\{u,v\}\in E} w_{uv} - \sum_{u>v:\,\{u,v\}\in E} w_{uv}$, giving
+  \begin{equation}
+    \label{eq:phi2-hodge}
+    \Phi_2^*(G,w;\pi)^2 = \frac{1}{4}\sum_{e\in E} w_e - \frac{1}{4}\delta_\pi^\top L_{G,w}^+ \delta_\pi.
+  \end{equation}
+  On $K_L$ (unit weights, $L\ge 2$), $c_k^{(2)} = (2k - L - 1)/(2L)$ coincides up to shift with $c^{(\infty)}$ and yields
+  \begin{equation}
+    \label{eq:phi2-KL}
+    \Phi_2^*(K_L, \mathbf{1})^2 = \frac{(L-1)(L-2)}{24}
+    \qquad \Bigl(\text{exact gain } \frac{3L}{L-2} \text{ in } \ell_2^2 \text{ for } L\ge 3,\ \infty \text{ at } L=2\Bigr),
+  \end{equation}
+  while on any unit-weighted cycle $C_n$ with imbalance $I_\pi$, $\Phi_2^*(C_n,\mathbf{1};\pi)^2 = I_\pi^2/(4n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Open-Chain vs.\ Periodic-Ring Dichotomy and Lattice Partition Constants]
+\label{thm:lattices}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Open $1\mathrm{D}$ chain $P_m$.)} For an open $1\mathrm{D}$ nearest-neighbor chain $H = \sum_{j=1}^m H_j$ ($G = P_m$, $b_1(P_m)=0$, $m \ge 2$), every ordering $\pi \in S_m$ satisfies $D_1(c_\pi) = 0$ for the unique (centered) tree potential $c_\pi$, with oscillation satisfying
+  \begin{equation}
+    \label{eq:path-osc}
+    \frac{1}{2} \le \osc(c_\pi) \le \frac{m-1}{2}.
+  \end{equation}
+  The lower bound $\frac{1}{2}$ is attained if and only if $\pi$ induces an alternating orientation along $P_m$ (a linear extension of the bipartite/brickwall partial order), giving $\spanNorm{K(c_\pi)} = O(m)$ under uniformly bounded bond norms $\sup_j\|H_j\| = O(1)$, whereas the upper bound $\frac{m-1}{2}$ is attained if and only if $\pi$ is monotone (sequential staircase $1<2<\dots<m$ or its reverse), giving $c_j = \pm\frac{2j - m - 1}{4}$ and $\spanNorm{K(c_\pi)} = O(m^2)$.
+  \item \emph{(Periodic $1\mathrm{D}$ ring $C_N$.)} Closing the chain into an $N$-bond periodic ring ($G = C_N$, $b_1(C_N)=1$) with equal commutator weights ($w_e = 1$) changes the cohomological behavior discontinuously:
+  \begin{itemize}[leftmargin=*]
+    \item Under cyclic staircase ordering ($1 < 2 < \dots < N$), $|I_\pi(C_N)| = N-2$, yielding an extensive irreducible drift $\Phi_1^*(C_N,\mathbf{1};\pi) = \frac{N-2}{2}$ (only $N/(N-2)\times$ below $\Phi_1(0) = \frac{N}{2}$), attained with minimal oscillation $\osc(c) = \frac{1}{2}$ by $c = (0,\dots,0,\frac{1}{2})$ and simultaneously across $(\Phi_1^*,\Phi_\infty^*,\Phi_2^*)$ by $c_j = (j-1)/N$ ($\osc = \frac{N-1}{N}$).
+    \item Under bipartite ordering on even rings $C_{2m}$, $I_\pi = 0$ and $\Phi_1^* = 0$ (exact cancellation).
+    \item Under alternating ordering on odd rings $C_{2m+1}$ (placing $\{1,3,\dots,2m-1\}$ before $\{2,4,\dots,2m,2m+1\}$), $|I_\pi| = 1$, reducing the drift from $O(N)$ to $\Phi_1^* = \frac{1}{2}$ (an exact $N$-fold reduction).
+  \end{itemize}
+  \item \emph{(Multi-layer commuting partitions.)} If $H = \sum_{\alpha=1}^L H_\alpha$ is partitioned into $L$ mutually commuting bond layers $H_\alpha = \sum_{e\in\mathcal{L}_\alpha} h_e$ ($e^{-i\tau H_\alpha} = \prod_{e\in\mathcal{L}_\alpha} e^{-i\tau h_e}$) whose quotient non-commutativity graph is $K_L$---as in $2\mathrm{D}$ honeycomb ($L=3$), $2\mathrm{D}$ square ($L=4$), $2\mathrm{D}$ triangular and $3\mathrm{D}$ cubic ($L=6$), and $4\mathrm{D}$ hypercubic ($L=8$) nearest-neighbor bond lattices---then Theorem~\ref{thm:minimax} applies at the layer level:
+  \begin{itemize}[leftmargin=*]
+    \item For isotropic (equal-weight) layers, $\Phi_1^*(K_L,\mathbf{1}) = \frac{1}{2}\lfloor(L-1)^2/4\rfloor$ is attained with $\osc(c)=\frac{1}{2}$.
+    \item For anisotropic $L=3$ layers (or a coarse $3$-block sub-Hamiltonian split such as $1\mathrm{D}$ $J_1$--$J_2$ with $H_3 = J_2\sum_j h_{j,j+2}$, noting that commuting $2$-local gates for $1\mathrm{D}$ $J_1$--$J_2$ require $L=4$ layers since interior sites have degree $4$), $\Phi_1^*(K_3,w) = \frac{1}{2}\min(w_{12},w_{23},w_{13})$ is attained with $\osc(c) \in \{\frac{1}{2}, 1\}$.
+    \item For anisotropic $L\ge 4$ layers, $\Phi_1^*(K_L,w)$ is computed exactly by the linear program~\eqref{eq:phi1-dual}, while the balanced Max-Cut step yields an explicit $\osc(c) = \frac{1}{2}$ upper bound.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Finally, the exponential gauge $G_{\exp}(\tau;c) = e^{i\tau \sum_m c_m H_m}$ used in Theorem~\ref{thm:duhamel} is an analytical device that is not directly native to a product-formula circuit unless the terms with $c_m \neq 0$ commute. We show that replacing $G_{\exp}$ by a \emph{single-step product boundary dressing} (one fractional Trotter layer of length $L$ at each endpoint, an $O(1)$ gate overhead independent of $r$)
+\begin{equation}
+  \label{eq:Gprod-def}
+  G_{\mathrm{prod}}(\tau; c) := \prod_{m=L}^{1} e^{i\tau c_m H_m},
+  \qquad S_1^{\mathrm{dress}}(\tau, r; c) := G_{\mathrm{prod}}(\tau; c)\, S_1(\tau)^r\, G_{\mathrm{prod}}(\tau; c)^*
+\end{equation}
+preserves the exact bulk reduction with only an $O(t^2/r^2)$ non-accumulating endpoint defect.
+
+\begin{theorem}[Single-Step Product Boundary Dressing]
+\label{thm:dressing}
+For every $H = \sum_{k=1}^L H_k$, every $t > 0$, $r \in \mathbb{Z}_{\ge 1}$ ($\tau = t/r$), and every gauge $c \in \mathbb{R}^L$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Non-perturbative dressed error bound.)} The boundary-dressed circuit~\eqref{eq:Gprod-def} obeys
+  \begin{equation}
+    \label{eq:dressed-bound}
+    \bigl\|S_1^{\mathrm{dress}}(\tau, r; c) - e^{-itH}\bigr\|
+    \le \frac{t^2}{r}\bigl\|D_1(c)\bigr\|
+      + \frac{t^3}{r^2}\alpha_3(H, c)
+      + \frac{t^2}{r^2}\sum_{1\le j<k\le L} |c_j c_k|\,\|[H_j, H_k]\|.
+  \end{equation}
+  \item \emph{(Second-order scaling upgrade on forests and bipartite graphs.)} Whenever $D_1(c) = 0$---in particular for \emph{every} ordering of an open $1\mathrm{D}$ chain or tree (including sequential staircases) and for bipartite orderings of any $2$-colorable graph---prepending $G_{\mathrm{prod}}(\tau;c)^*$ and appending $G_{\mathrm{prod}}(\tau;c)$ eliminates both the $O(t/r)$ boundary error and the $O(t^2/r)$ bulk error, upgrading $S_1(\tau)^r$ to $O(t^3/r^2 + t^2/r^2)$ scaling in $r$. On a length-$m$ sequential staircase, because $|c_j| = O(m)$, the prefactors scale as $\alpha_3(H,c_{\mathrm{stair}}) = O(m^2)$ and $\sum_{j<k}|c_j c_k|w_{jk} = O(m^3)$ (compared to $O(m)$ and $0$ on brickwall), so the dressed staircase bound improves upon Childs's $O(m t^2/r)$ bound for $r \gg m t + m^2$ while carrying a larger $m$-prefactor than brickwall.
+  \item \emph{(Exact bipartite specialization.)} If $G$ is bipartite ($V = V_1 \sqcup V_2$ ordered $V_1 < V_2$) and $c|_{V_1} = 0$, $c|_{V_2} = \frac{1}{2}$, then every pair $(j,k)$ with $c_j c_k \neq 0$ commutes ($[H_j,H_k]=0$), so the last term in~\eqref{eq:dressed-bound} vanishes identically, $G_{\mathrm{prod}}(\tau;c) = G_{\exp}(\tau;c)$, and $S_1^{\mathrm{dress}}(\tau,r;c) = S_2^{\mathrm{rev}}(\tau)^r$ recovers Layden's identity~\eqref{eq:layden-L2}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope, System-Size Prefactors, and Companion Verification]
+\label{rem:scope}
+Three scope boundaries deserve explicit emphasis. First, Theorem~\ref{thm:cohomology}(a)--(b) characterizes vanishing of the bulk drift under \emph{linear} gauges $K(c) = \sum_{m=1}^L c_m H_m$ in the graph Lie algebra $\Lie_G$; in a specific Hilbert-space representation, additional algebraic identities or nonlinear generators $K \notin \operatorname{span}\{H_m\}$ can further reduce $D_1$, though Theorem~\ref{thm:cohomology}(c) proves that on $K_3$ the $\mathfrak{su}(2)$ spectral shift is irreducible under \emph{all} unitary conjugations and is already globally minimized over $\mathbb{R}^3$ by our linear gauge $c^*$. Second, on non-bipartite or high-oscillation orderings (such as sequential $1\mathrm{D}$ staircases with $\osc(c) = O(m)$), eliminating or reducing $O(1/r)$ drift comes with larger system-size prefactors in $\alpha_3(H,c)$ and the product-dressing defect; moreover, $G_{\mathrm{prod}}(\tau;c)$ is directly a product of commuting $2$-local gates only when each $H_m$ with $c_m\neq 0$ consists of mutually commuting local terms. Third, all operator-norm, Hilbert-space, complex-exponential, and linear-programming proofs in Sections~\ref{sec:duhamel}--\ref{sec:dressing} are established analytically in this manuscript; our companion pure-\texttt{Init} Lean~4.36.0 module (\path{lean/TrotterCohomology/CoreAlgebra.lean}) formally machine-checks $36$ discrete, combinatorial, and cleared-denominator integer theorems (summarized in Appendix~\ref{app:verification}) strictly within the axioms \texttt{propext} and \texttt{Quot.sound}, complemented by AST-audited zero-float SymPy scripts, $75$-digit \texttt{mpmath.iv} interval certificates, and IEEE-754 spin-chain exact diagonalization.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:duhamel}: Spectral-Arc Bound and Duhamel Splitting}
+\label{sec:duhamel}
+
+We begin with the sharp unitary-arc commutator bound (Theorem~\ref{thm:duhamel}(a)), which relies on an elementary numerical-range sector argument related to multiplicative eigenvalue-angle inequalities for unitary products~\cite{Bhatia1997,HornJohnson2013}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:duhamel}\textup{(a)}]
+Let $\Delta := \spanNorm{A} = \lambda_{\max}(A) - \lambda_{\min}(A) \ge 0$. If $\Delta \ge \pi$, then $\min(\pi/2,\Delta/2) = \pi/2$ and the right-hand side of~\eqref{eq:arc-bound} equals $2$, while $\|[e^{iA},V]\| = \|e^{iA}Ve^{-iA} - V\| \le \|e^{iA}Ve^{-iA}\| + \|V\| = 2$ by the triangle inequality and unitary invariance.
+
+Assume now that $\Delta < \pi$, and set $\lambda_0 := \frac{1}{2}(\lambda_{\max}(A)+\lambda_{\min}(A))$, $\tilde{A} := A - \lambda_0\Id$, and $\alpha := \Delta/2 \in [0,\pi/2)$. Since $e^{iA} = e^{i\lambda_0}e^{i\tilde{A}}$, we have $e^{iA}Ve^{-iA} - V = e^{i\tilde{A}}Ve^{-i\tilde{A}} - V$, and multiplying on the right by $V^*$ preserves the operator norm:
+\begin{equation}
+  \label{eq:W-def}
+  \bigl\|[e^{iA}, V]\bigr\| = \|W - \Id\|, \qquad W := U_1 U_2, \qquad U_1 := e^{i\tilde{A}}, \quad U_2 := V e^{-i\tilde{A}} V^*.
+\end{equation}
+Since $W$ is unitary on the finite-dimensional space $\Hilb$, $\|W - \Id\| = \max_{e^{i\phi}\in\spec(W)} |e^{i\phi} - 1| = \max_{\phi} 2\sin(|\phi|/2)$ with $\phi \in (-\pi,\pi]$. Pick a unit eigenvector $\psi \in \Hilb$ with $W\psi = e^{i\phi}\psi$. Then $U_2\psi = e^{i\phi} U_1^*\psi$, and taking the inner product with $\psi$ yields
+\begin{equation}
+  \label{eq:sector-ip}
+  \langle\psi|U_2|\psi\rangle = e^{i\phi}\,\langle\psi|U_1^*|\psi\rangle.
+\end{equation}
+Both $U_1^* = e^{-i\tilde{A}}$ and $U_2 = V e^{-i\tilde{A}} V^*$ are unitary with every eigenvalue $e^{i\theta_j}$ satisfying $\theta_j \in [-\alpha,\alpha] \subset (-\pi/2,\pi/2)$. For any probability weights $p_j \ge 0$ ($\sum_j p_j = 1$) and angles $\theta_j \in [-\alpha,\alpha]$, the complex number $z = \sum_j p_j e^{i\theta_j}$ satisfies
+\[
+  \operatorname{Re}(z) = \sum_j p_j \cos\theta_j \ge \cos\alpha > 0,
+\]
+and since $\sin\alpha\cos\theta_j - |\sin\theta_j|\cos\alpha = \sin(\alpha - |\theta_j|) \ge 0$, we have $|\operatorname{Im}(z)| \le \sum_j p_j |\sin\theta_j| \le \tan\alpha \cdot \operatorname{Re}(z)$. Hence both $z_1 := \langle\psi|U_1^*|\psi\rangle$ and $z_2 := \langle\psi|U_2|\psi\rangle$ are nonzero and lie in the closed sector $\{r e^{i\beta} : r > 0,\, |\beta| \le \alpha\}$. Writing $z_1 = r_1 e^{i\beta_1}$ and $z_2 = r_2 e^{i\beta_2}$ with $|\beta_1|, |\beta_2| \le \alpha < \pi/2$, equation~\eqref{eq:sector-ip} implies $r_2 = r_1$ and $\phi \equiv \beta_2 - \beta_1 \pmod{2\pi}$. Because $|\beta_2 - \beta_1| \le 2\alpha = \Delta < \pi$ and $\phi \in (-\pi,\pi]$, there is no $2\pi$ wrap-around: $\phi = \beta_2 - \beta_1$, whence $|\phi| \le \Delta$. Consequently $|e^{i\phi}-1| = 2\sin(|\phi|/2) \le 2\sin(\Delta/2)$, establishing~\eqref{eq:arc-bound}.
+
+Finally, on $\mathbb{C}^2$ with $A = \frac{\Delta}{2}\sigma_z$ ($\spanNorm{A} = \Delta \in [0,\pi]$) and $V = \sigma_x$, direct computation gives $e^{iA}\sigma_x e^{-iA} - \sigma_x = \bigl(\begin{smallmatrix} 0 & e^{i\Delta}-1 \\ e^{-i\Delta}-1 & 0 \end{smallmatrix}\bigr)$, whose singular values both equal $|e^{i\Delta}-1| = 2\sin(\Delta/2)$, achieving exact equality.
+\end{proof}
+
+We now prove the non-perturbative Duhamel bulk--boundary bound (Theorem~\ref{thm:duhamel}(b)--(c)).
+
+\begin{proof}[Proof of Theorem~\ref{thm:duhamel}\textup{(b)--(c)}]
+Fix $c \in \mathbb{R}^L$ and abbreviate $K := K(c)$, $U(s) := \widetilde{S}_1(s;c) = e^{isK} S_1(s) e^{-isK}$, and $V_k(s) := e^{isH_1}\cdots e^{isH_{k-1}}$ for $k=1,\dots,L$ (with $V_1(s) = \Id$). Differentiating $S_1(s) = e^{-isH_L}\cdots e^{-isH_1}$ gives
+\[
+  S_1'(s) = \sum_{k=1}^L e^{-isH_L}\cdots e^{-isH_{k+1}}(-iH_k) e^{-isH_k}\cdots e^{-isH_1}
+  = S_1(s)\sum_{k=1}^L V_k(s)(-iH_k)V_k(s)^*,
+\]
+using $e^{isH_k}H_k e^{-isH_k} = H_k$. Differentiating $U(s) = e^{isK} S_1(s) e^{-isK}$ yields
+\[
+  U'(s) = iK e^{isK} S_1(s) e^{-isK} + e^{isK} S_1'(s) e^{-isK} - i U(s) K,
+\]
+and multiplying on the left by $U(s)^* = e^{isK} S_1(s)^* e^{-isK}$ gives
+\[
+  U(s)^* U'(s) = e^{isK}\Bigl(i S_1(s)^* K S_1(s) - i\sum_{k=1}^L V_k(s) H_k V_k(s)^*\Bigr)e^{-isK} - iK.
+\]
+Adding $iH = e^{isK}(i e^{-isK} H e^{isK}) e^{-isK}$ to $U(s)^* U'(s)$, noting that $i\sum_{k=1}^L H_k - iH = 0$ and $e^{isK}(-iK)e^{-isK} = -iK$, and multiplying on the left by $U(s)$ and on the right by $e^{isH}$, we obtain the exact identity
+\begin{equation}
+  \label{eq:duhamel-ode}
+  \frac{d}{ds}\bigl(U(s) e^{isH}\bigr)
+  = U(s)\bigl(U(s)^* U'(s) + iH\bigr) e^{isH}
+  = U(s)\, e^{isK}\, \mathcal{E}(s)\, e^{-isK}\, e^{isH},
+\end{equation}
+where the generator defect $\mathcal{E}(s)$ decomposes into three exact operator differences:
+\begin{equation}
+  \label{eq:E-split}
+  \mathcal{E}(s) := \underbrace{i\bigl(S_1(s)^* K S_1(s) - K\bigr)}_{\mathcal{E}^{(1)}(s)}
+  \; \underbrace{- i\sum_{k=1}^L\bigl(V_k(s) H_k V_k(s)^* - H_k\bigr)}_{\mathcal{E}^{(2)}(s)}
+  \; \underbrace{+ i\bigl(e^{-isK} H e^{isK} - H\bigr)}_{\mathcal{E}^{(3)}(s)}.
+\end{equation}
+For any Hermitian $A$, operator $X$, and $s \ge 0$, the fundamental theorem of calculus gives $\Ad_{e^{isA}}(X) - X = i\int_0^s \Ad_{e^{iuA}}([A,X])\,du$, where $\Ad_W(X) := W X W^*$. We telescope each piece of~\eqref{eq:E-split}:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+  \item Setting $W_k(s) := e^{isH_1}\cdots e^{isH_k}$ ($W_0=\Id$, $W_L = S_1(s)^*$, $W_{k-1} = V_k(s)$),
+  \[
+    \mathcal{E}^{(1)}(s) = i\sum_{k=1}^L V_k(s)\bigl(\Ad_{e^{isH_k}}(K) - K\bigr)V_k(s)^*
+    = -\sum_{k=1}^L \int_0^s \Ad_{V_k(s) e^{iuH_k}}([H_k, K])\,du.
+  \]
+  Extracting the constant integrand gives $-\sum_{k=1}^L s[H_k,K] = +s[K,H]$, plus a remainder whose norm is bounded by telescoping $\Ad_{V_k(s) e^{iuH_k}}(X) - X$:
+  \[
+    \bigl\|\mathcal{E}^{(1)}(s) - s[K,H]\bigr\|
+    \le \sum_{k=1}^L \int_0^s \Bigl(u\bigl\|[H_k,[H_k,K]]\bigr\| + s\sum_{\ell=1}^{k-1}\bigl\|[H_\ell,[H_k,K]]\bigr\|\Bigr)du.
+  \]
+  \item Telescoping $V_k(s) = W_{k-1}(s)$ across $j = 1,\dots,k-1$ and interchanging $\sum_{k=1}^L\sum_{j=1}^{k-1} = \sum_{j=1}^{L-1}\sum_{k=j+1}^L$ (with $H_{>j} = \sum_{k=j+1}^L H_k$),
+  \[
+    \mathcal{E}^{(2)}(s) = +\sum_{j=1}^{L-1}\int_0^s \Ad_{V_j(s) e^{iuH_j}}([H_j, H_{>j}])\,du.
+  \]
+  Extracting the constant integrand gives $+s\sum_{j=1}^{L-1}[H_j,H_{>j}] = -s\sum_{1\le j<k\le L}[H_k,H_j]$, plus a remainder bounded by
+  \[
+    \bigl\|\mathcal{E}^{(2)}(s) + s\sum_{j<k}[H_k,H_j]\bigr\|
+    \le \sum_{j=1}^{L-1}\int_0^s\Bigl(u\bigl\|[H_j,[H_j,H_{>j}]]\bigr\| + s\sum_{\ell=1}^{j-1}\bigl\|[H_\ell,[H_j,H_{>j}]]\bigr\|\Bigr)du.
+  \]
+  \item Directly applying the fundamental theorem of calculus to $e^{-isK} H e^{isK} - H$,
+  \[
+    \mathcal{E}^{(3)}(s) = \int_0^s \Ad_{e^{-iuK}}([K, H])\,du,
+    \qquad \bigl\|\mathcal{E}^{(3)}(s) - s[K,H]\bigr\| \le \int_0^s u\bigl\|[K,[K,H]]\bigr\|\,du.
+  \]
+\end{enumerate}
+Adding the three constant-integrand terms yields
+\[
+  s[K,H] - s\sum_{1\le j<k\le L}[H_k,H_j] + s[K,H]
+  = 2s\Bigl([K,H] - \frac{1}{2}\sum_{1\le j<k\le L}[H_k,H_j]\Bigr) = -2s\, D_1(c).
+\]
+Integrating~\eqref{eq:duhamel-ode} from $s = 0$ to $\tau$ and using unitary invariance of $\|\cdot\|$ together with $\int_0^\tau 2s\,ds = \tau^2$, $\int_0^\tau\int_0^s u\,du\,ds = \tau^3/6$, and $\int_0^\tau\int_0^s s\,du\,ds = \tau^3/3$, we obtain the single-step bound
+\begin{equation}
+  \label{eq:single-step-conj}
+  \bigl\|\widetilde{S}_1(\tau;c) - e^{-i\tau H}\bigr\|
+  = \bigl\|U(\tau) e^{i\tau H} - \Id\bigr\|
+  \le \int_0^\tau \|\mathcal{E}(s)\|\,ds
+  \le \tau^2\bigl\|D_1(c)\bigr\| + \tau^3 \alpha_3(H, c).
+\end{equation}
+Applying the standard $r$-step unitary telescoping inequality $\|U^r - V^r\| \le r\|U - V\|$ with $\tau = t/r$ yields~\eqref{eq:conj-step}. Writing
+\begin{equation}
+  \label{eq:raw-split}
+  S_1(\tau)^r - e^{-itH}
+  = G_{\exp}(\tau;c)^*\bigl(\widetilde{S}_1(\tau;c)^r - e^{-itH}\bigr) G_{\exp}(\tau;c)
+  + \bigl(G_{\exp}(\tau;c)^* e^{-itH} G_{\exp}(\tau;c) - e^{-itH}\bigr),
+\end{equation}
+applying the triangle inequality, unitary invariance, \eqref{eq:conj-step}, and Theorem~\ref{thm:duhamel}(a) with $A = -\tau K(c)$ and $V = e^{-itH}$ gives~\eqref{eq:raw-bulk-boundary}.
+
+For part~(c), since $S_1(\tau)$ and $\widetilde{S}_1(\tau;c) = G_{\exp}(\tau;c) S_1(\tau) G_{\exp}(\tau;c)^*$ are unitarily similar, $\spec(S_1(\tau)) = \spec(\widetilde{S}_1(\tau;c))$. For any two normal (in particular, unitary) operators $U, V$ on $\Hilb$ and any unit eigenvector $U\psi = \lambda\psi$, the spectral theorem for $V$ implies
+\[
+  \dist(\lambda, \spec(V)) = \min_{\mu\in\spec(V)}|\lambda - \mu| \le \|(V - \lambda\Id)\psi\| = \|(V - U)\psi\| \le \|U - V\|.
+\]
+Swapping $U$ and $V$ gives $\dH(\spec(U),\spec(V)) \le \|U - V\|$; substituting $U = \widetilde{S}_1(\tau;c)$, $V = e^{-i\tau H}$, and~\eqref{eq:single-step-conj} proves~\eqref{eq:floquet-spec}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:cohomology}: Graph Cohomology and \texorpdfstring{$\mathfrak{su}(2)$}{su(2)} Realization}
+\label{sec:cohomology}
+
+Recall the cochain complex $0 \to C^0(G;\mathbb{R}) \xrightarrow{d_0} C^1(G;\mathbb{R}) \to 0$ on the oriented graph $G = (V,E)$~\cite{Chung1997,Lim2020}, where $C^0(G;\mathbb{R}) \cong \mathbb{R}^L$ consists of vertex potentials $c$, $C^1(G;\mathbb{R}) \cong \mathbb{R}^{|E|}$ consists of antisymmetric edge functions $\eta(j\to k) = -\eta(k\to j)$, $(d_0 c)(j\to k) = c_k - c_j$, and the first cohomology group is $H^1(G;\mathbb{R}) = C^1(G;\mathbb{R})/\im(d_0)$. Its Euclidean adjoint $d_0^* : C^1(G;\mathbb{R}) \to C^0(G;\mathbb{R})$ (defined by $\langle d_0 c, f\rangle = \langle c, d_0^* f\rangle$) is the signed incidence operator $(d_0^* f)(v) = \sum_{j<v:\,\{j,v\}\in E} f(j\to v) - \sum_{k>v:\,\{v,k\}\in E} f(v\to k)$, whose kernel $\ker(d_0^*)$ is the \emph{cycle space} spanned by signed indicator vectors $\chi_C \in \{-1,0,+1\}^E$ of simple cycles $C \subset G$, of dimension $b_1(G) = |E| - |V| + \kappa_0(G)$ (where $\kappa_0(G)$ is the number of connected components).
+
+\begin{proof}[Proof of Theorem~\ref{thm:cohomology}]
+\textbf{Part (a).} In the free Lie algebra $\Lie(x_1,\dots,x_L)$, the degree-$2$ homogeneous component $\Lie^{(2)}$ is naturally isomorphic to $\Lambda^2(\mathbb{R}^L)$ with basis $\{[x_k,x_j] : 1 \le j < k \le L\}$. Because the defining ideal of the graph Lie algebra $\Lie_G$ is generated by the homogeneous quadratic elements $\{[x_j,x_k] : \{j,k\}\notin E\}$, its degree-$2$ component is the quotient of $\Lie^{(2)}$ by $\operatorname{span}\{[x_k,x_j] : \{j,k\}\notin E\}$, which therefore has basis $\{[x_k,x_j] : \{j,k\}\in E,\, j < k\}$. Consequently,
+\begin{align*}
+  D_1^{\mathrm{free}}(c) &= \sum_{\substack{\{j,k\}\in E\\ j<k}}\Bigl(\frac{1}{2} - (c_k - c_j)\Bigr)[x_k,x_j] = 0 \quad\text{in }\Lie_G^{(2)}\\
+  &\iff c_k - c_j = \frac{1}{2}\ \text{for all } \{j,k\}\in E\ (j<k)
+  \iff \omega_\pi = d_0 c.
+\end{align*}
+By the fundamental theorem of finite-dimensional linear algebra, $\omega_\pi \in \im(d_0) = (\ker d_0^*)^\perp$ if and only if $\langle \omega_\pi, \chi_C\rangle = 0$ for every simple cycle $C$ of $G$. For any simple cycle $C$ traversed in a fixed orientation with $n_+(C)$ edges agreeing with $\pi$ and $n_-(C)$ edges opposing $\pi$, we have $\langle \omega_\pi, \chi_C\rangle = \frac{1}{2}(n_+(C) - n_-(C)) = \frac{1}{2}I_\pi(C)$, proving~\eqref{eq:cycle-balanced}.
+
+\textbf{Part (b).}
+(i) If $G$ is a forest, $b_1(G) = 0$ and $\ker(d_0^*) = \{0\}$, so $\im(d_0) = C^1(G;\mathbb{R})$ and $[\omega_\pi] = 0$ for every $\pi \in S_L$. On each connected component (tree) $T$, fixing a root $r_0 \in T$ determines $c_\pi(v) = c_\pi(r_0) + \sum_{e\in P_{r_0\to v}} \omega_\pi(e)$ uniquely up to $c_\pi(r_0)$, and for any $u,v \in T$, $c_\pi(v) - c_\pi(u) = \frac{1}{2}\mathrm{net}_\pi(P_{u\to v})$, giving the exact oscillation formula $\osc(c_\pi|_T) = \frac{1}{2}\max_{u,v\in T}|\mathrm{net}_\pi(P_{u\to v})|$.
+
+(ii) If $G$ is bipartite with bipartition $V = V_1 \sqcup V_2$ (every edge connects $V_1$ and $V_2$), any ordering $\pi$ placing all vertices of $V_1$ before all vertices of $V_2$ directs every edge from $V_1$ to $V_2$. Setting $c|_{V_1} = 0$ and $c|_{V_2} = \frac{1}{2}$ yields $c_k - c_j = \frac{1}{2}$ on every edge with $\osc(c) = \frac{1}{2}$ (minimal possible whenever $E \neq \emptyset$, since every edge enforces $|c_k - c_j| = \frac{1}{2}$). Conversely, on an even cycle $C_{2q}$ with cyclic ordering $1 < 2 < \dots < 2q$, traversing $1\to 2\to\dots\to 2q\to 1$ has $n_+ = 2q-1$ and $n_- = 1$, so $I_\pi(C_{2q}) = 2q - 2 > 0$ for $q \ge 2$ and $[\omega_\pi] \neq 0$.
+
+(iii) By a standard graph-theoretic characterization, every non-bipartite graph ($\chi(G) \ge 3$) contains a simple odd cycle $C_{2q+1}$ ($q \ge 1$). For every ordering $\pi \in S_L$, $n_+(C_{2q+1}) + n_-(C_{2q+1}) = 2q + 1$, so $I_\pi(C_{2q+1}) = 2n_+(C_{2q+1}) - (2q+1)$ is an odd integer and therefore nonzero; hence $\langle\omega_\pi,\chi_{C_{2q+1}}\rangle \in \mathbb{Z} + \frac{1}{2}$ and $[\omega_\pi] \neq 0 \in H^1(G;\mathbb{R})$.
+
+\textbf{Part (c).}
+(i) For $H = \lambda_1 X + \lambda_2 Y + \lambda_3 Z$ ($\lambda_1,\lambda_2,\lambda_3 > 0$, $E = \sqrt{\lambda_1^2+\lambda_2^2+\lambda_3^2}$), since $X^2=Y^2=Z^2=\Id$, we have $e^{-i\tau \lambda_1 X} = \cos(\tau\lambda_1)\Id - i\sin(\tau\lambda_1)X$ and analogously for $Y, Z$. Expanding $S_1(\tau) = e^{-i\tau\lambda_3 Z}e^{-i\tau\lambda_2 Y}e^{-i\tau\lambda_1 X}$ and using $\Tr(X)=\Tr(Y)=\Tr(Z)=\Tr(XY)=\Tr(YZ)=\Tr(ZX)=0$ together with $ZYX = (-iX)X = -i\Id$ and $(-i)^3(-i) = +1$, we obtain
+\[
+  \frac{1}{2}\Tr\bigl(S_1(\tau)\bigr)
+  = \cos(\tau\lambda_1)\cos(\tau\lambda_2)\cos(\tau\lambda_3)
+  + \sin(\tau\lambda_1)\sin(\tau\lambda_2)\sin(\tau\lambda_3).
+\]
+Since $S_1(\tau) \in \mathrm{SU}(2)$, its eigenvalues are $e^{\pm i\tau E_{\mathrm{eff}}(\tau)}$ with $E_{\mathrm{eff}}(\tau) \in [0,\pi/\tau]$, so $\frac{1}{2}\Tr(S_1(\tau)) = \cos(\tau E_{\mathrm{eff}}(\tau))$, proving~\eqref{eq:su2-trace}. Expanding~\eqref{eq:su2-trace} as $\tau \to 0^+$ gives
+\[
+  \cos\bigl(\tau E_{\mathrm{eff}}(\tau)\bigr)
+  = 1 - \frac{\tau^2}{2}(\lambda_1^2+\lambda_2^2+\lambda_3^2) + \tau^3 \lambda_1\lambda_2\lambda_3 + O(\tau^4)
+  = 1 - \frac{\tau^2}{2}E^2\Bigl(1 - \frac{2\lambda_1\lambda_2\lambda_3}{E^2}\tau + O(\tau^2)\Bigr).
+\]
+Matching with $1 - \frac{\tau^2}{2}E_{\mathrm{eff}}(\tau)^2 + O(\tau^4)$ yields $E_{\mathrm{eff}}(\tau)^2 = E^2 - 2\lambda_1\lambda_2\lambda_3\tau + O(\tau^2)$, and taking square roots gives~\eqref{eq:su2-shift}. For any fixed $t > 0$ and any unitary $W$ (linear or nonlinear), $W S_1(t/r)^r W^*$ has eigenvalues $e^{\pm i t E_{\mathrm{eff}}(t/r)}$, whereas $e^{-itH}$ has eigenvalues $e^{\pm i t E}$. Setting $\delta_r := t(E - E_{\mathrm{eff}}(t/r)) = \frac{\lambda_1\lambda_2\lambda_3}{E}\frac{t^2}{r} + O(t^3/r^2) > 0$, the distance from $e^{itE_{\mathrm{eff}}(t/r)} = e^{i(tE - \delta_r)}$ to $\{e^{itE}, e^{-itE}\}$ equals $\min(2\sin(\delta_r/2),\, 2|\sin(tE - \delta_r/2)|)$. Whether $tE \in \pi\mathbb{Z}$ (where both arguments coincide) or $tE \notin \pi\mathbb{Z}$ (where $|\sin(tE)| > 0$), for all sufficiently large $r$ this minimum equals $2\sin(\delta_r/2)$, so by the normal-matrix Hausdorff spectral bound
+\[
+  \bigl\|W S_1(t/r)^r W^* - e^{-itH}\bigr\|
+  \ge \dH\bigl(\spec(S_1(t/r)^r),\, \spec(e^{-itH})\bigr)
+  = 2\sin(\delta_r/2)
+  = \frac{\lambda_1\lambda_2\lambda_3}{E}\frac{t^2}{r} + O\!\left(\frac{t^3}{r^2}\right),
+\]
+proving an irreducible $O(t^2/r)$ unitary error that no unitary conjugation can eliminate.
+
+(ii) Using $[Y,X]=-2iZ$, $[Z,X]=+2iY$, and $[Z,Y]=-2iX$, the gauge-reduced drift~\eqref{eq:D1-def} for $c = (0, c_2, c_3)$ is
+\[
+  D_1(c) = -2i\Bigl[\Bigl(\frac{1}{2}-(c_3-c_2)\Bigr)\lambda_2\lambda_3 X
+  + \Bigl(c_3 - \frac{1}{2}\Bigr)\lambda_1\lambda_3 Y
+  + \Bigl(\frac{1}{2}-c_2\Bigr)\lambda_1\lambda_2 Z\Bigr].
+\]
+Substituting $c^* = \bigl(0, \frac{\lambda_1^2+\lambda_2^2}{2E^2}, \frac{\lambda_1^2+2\lambda_2^2+\lambda_3^2}{2E^2}\bigr)$ gives $\frac{1}{2}-c_2^* = \frac{\lambda_3^2}{2E^2}$, $c_3^*-\frac{1}{2} = \frac{\lambda_2^2}{2E^2}$, and $\frac{1}{2}-(c_3^*-c_2^*) = \frac{\lambda_1^2}{2E^2}$, whence
+\[
+  D_1(c^*) = -2i\cdot\frac{\lambda_1\lambda_2\lambda_3}{2E^2}(\lambda_1 X + \lambda_2 Y + \lambda_3 Z)
+  = -\frac{i\lambda_1\lambda_2\lambda_3}{E^2}\, H.
+\]
+Since $\|H\| = E$, we obtain $\|D_1(c^*)\| = \lambda_1\lambda_2\lambda_3/E$, proving the identity in~\eqref{eq:su2-exact-match}. Moreover, for every $c \in \mathbb{R}^3$ and sufficiently small $\tau > 0$ (so $\tau E, \tau E_{\mathrm{eff}}(\tau) < \pi/2$), Theorem~\ref{thm:duhamel}(c) and~\eqref{eq:su2-shift} imply
+\[
+  \frac{\lambda_1\lambda_2\lambda_3}{E}\tau^2 + O(\tau^3)
+  = \bigl|e^{i\tau E_{\mathrm{eff}}(\tau)} - e^{i\tau E}\bigr|
+  = \dH\bigl(\spec(S_1(\tau)),\, \spec(e^{-i\tau H})\bigr)
+  \le \tau^2\|D_1(c)\| + \tau^3\alpha_3(H,c);
+\]
+dividing by $\tau^2$ and letting $\tau \to 0^+$ yields $\|D_1(c)\| \ge \lambda_1\lambda_2\lambda_3/E = \|D_1(c^*)\|$, establishing global $\mathbb{R}^3$-optimality in~\eqref{eq:su2-exact-match}. At $\lambda_1=\lambda_2=\lambda_3=1$, the standard Childs constant is $\frac{1}{2}(\|[X,Y]\|+\|[Y,Z]\|+\|[Z,X]\|) = 3$, whereas $\|D_1(c^*)\| = 1/\sqrt{3}$, yielding the exact improvement ratio $3/(1/\sqrt{3}) = 3\sqrt{3}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:minimax}: Exact \texorpdfstring{$\ell_1$, $\ell_\infty$, and $\ell_2$}{l1, l-infinity, and l2} Linear-Gauge Constants}
+\label{sec:minimax}
+
+\subsection{Part (a): \texorpdfstring{$\ell_1$}{l1} Circulation Duality, Exact \texorpdfstring{$K_L$}{KL} Toeplitz Proof, and Weighted \texorpdfstring{$K_3$}{K3}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:minimax}\textup{(a)}]
+\textbf{General LP circulation duality~\eqref{eq:phi1-dual}.} Introducing nonnegative slack variables $u_e, v_e \ge 0$ for each oriented edge $e = (j\to k) \in E$ with $\frac{1}{2} - (c_k - c_j) = u_e - v_e$, the minimization~\eqref{eq:phi1-def} is the linear program
+\[
+  \min_{c\in\mathbb{R}^L,\, u,v\ge 0}\sum_{e\in E} w_e(u_e + v_e)
+  \qquad\text{subject to}\qquad d_0 c + u - v = \omega_\pi.
+\]
+This primal LP is feasible ($c=0, u=\omega_\pi, v=0$) and bounded below by $0$. Associating dual variables $f \in C^1(G;\mathbb{R})$ to the equality constraint $d_0 c + u - v = \omega_\pi$, the dual LP~\cite{Schrijver2003} maximizes $\langle \omega_\pi, f\rangle = \frac{1}{2}\sum_{e\in E} f(e)$ subject to $d_0^* f = 0$ (stationarity in $c$) and $-w_e \le f(e) \le w_e$ for all $e \in E$ (stationarity in $u_e, v_e \ge 0$). Strong LP duality yields~\eqref{eq:phi1-dual}.
+
+\textbf{(i) Exact $\Phi_1^*(K_L,\mathbf{1})$ via constructive Toeplitz circulation.} Let $L \ge 2$, $p := \lfloor L/2\rfloor$, and $q := \lceil L/2\rceil = L - p$. Partition $V = \{1,\dots,L\}$ into $A = \{1,\dots,p\}$ and $B = \{p+1,\dots,L\}$. For the primal upper bound, set $c_k = 0$ for $k \in A$ and $c_k = \frac{1}{2}$ for $k \in B$. Every edge $(a,b) \in A \times B$ has $c_b - c_a = \frac{1}{2}$ and contributes $0$, while every internal edge inside $A$ or $B$ has $c_k - c_j = 0$ and contributes $\frac{1}{2}$, giving
+\begin{equation}
+  \label{eq:KL-primal}
+  \Phi_1^*(K_L, \mathbf{1}) \le \frac{1}{2}\left(\binom{p}{2} + \binom{q}{2}\right)
+  = \frac{1}{2}\left\lfloor\frac{(L-1)^2}{4}\right\rfloor,
+\end{equation}
+where the elementary identity $\binom{p}{2}+\binom{q}{2} = \lfloor(L-1)^2/4\rfloor$ holds directly for both $L=2m$ ($\binom{m}{2}+\binom{m}{2}=m(m-1)=\lfloor(2m-1)^2/4\rfloor$) and $L=2m+1$ ($\binom{m}{2}+\binom{m+1}{2}=m^2=(2m)^2/4$).
+
+For the matching dual lower bound, define an explicit integer edge flow $f^* \in \{-1,0,+1\}^E$ on edges $(j\to k)$ ($1\le j<k\le L$) by:
+\begin{itemize}[leftmargin=*]
+  \item $f^*(j\to k) := +1$ for all internal edges ($1\le j<k\le p$ or $p<j<k\le L$);
+  \item across the cut $A \times B$ ($a \in \{1,\dots,p\}$ and $b = p + b'$ with $b' \in \{1,\dots,q\}$),
+  \begin{equation}
+    \label{eq:toeplitz-dual}
+    f^*(a \to p+b') := \begin{cases}
+      \sgn(a - b') \in \{-1,0,+1\} & \text{if } L = 2m \text{ is even } (p = q = m),\\
+      +1 \text{ if } a \ge b',\ -1 \text{ if } a < b' & \text{if } L = 2m+1 \text{ is odd } (p = m,\, q = m+1).
+    \end{cases}
+  \end{equation}
+\end{itemize}
+Clearly $|f^*(e)| \le 1$ on every edge. We check flow conservation $(d_0^* f^*)(v) = \sum_{j<v} f^*(j\to v) - \sum_{k>v} f^*(v\to k) = 0$ at every vertex $v$:
+\begin{itemize}[leftmargin=*]
+  \item Inside $A$, vertex $a \in \{1,\dots,p\}$ has internal net inflow $(a - 1) - (p - a) = 2a - p - 1$, while cross-cut edges $(a\to p+b')$ leave $a$ and contribute $-\sum_{b'=1}^q f^*(a\to p+b')$. If $L=2m$, the Toeplitz row sum is $\sum_{b'=1}^m \sgn(a - b') = (a - 1) - (m - a) = 2a - m - 1 = 2a - p - 1$; if $L=2m+1$, the row sum is $\sum_{b'=1}^{m+1} f^*(a\to m+b') = a - (m+1-a) = 2a - m - 1 = 2a - p - 1$. Thus $(d_0^* f^*)(a) = (2a - p - 1) - (2a - p - 1) = 0$.
+  \item Inside $B$, vertex $b = p + b'$ ($b' \in \{1,\dots,q\}$) has internal net inflow $(b' - 1) - (q - b') = 2b' - q - 1$, while cross-cut edges $(a\to p+b')$ enter $b$ and contribute $+\sum_{a=1}^p f^*(a\to p+b')$. If $L=2m$, $\sum_{a=1}^m \sgn(a-b') = (m-b')-(b'-1) = m+1-2b' = q+1-2b'$; if $L=2m+1$, $\sum_{a=1}^m f^*(a\to m+b') = (m+1-b')-(b'-1) = m+2-2b' = q+1-2b'$. Thus $(d_0^* f^*)(b) = (2b' - q - 1) + (q + 1 - 2b') = 0$.
+\end{itemize}
+Hence $f^* \in \ker(d_0^*)$ is dual-feasible. Moreover, the total cross-cut sum is $\sum_{a=1}^p (2a - p - 1) = 0$, so
+\[
+  \frac{1}{2}\sum_{e\in E} f^*(e) = \frac{1}{2}\left(\binom{p}{2} + \binom{q}{2} + 0\right)
+  = \frac{1}{2}\left\lfloor\frac{(L-1)^2}{4}\right\rfloor,
+\]
+matching~\eqref{eq:KL-primal} and proving~\eqref{eq:phi1-KL}.
+
+\textbf{(ii) Weighted $K_3$ and (iii) Cycle $C_n$.} On any graph with $b_1(G) = 1$ (a single simple cycle $C$ with unit cycle vector $\chi_C \in \{-1,0,+1\}^E$), $\ker(d_0^*) = \mathbb{R}\,\chi_C$. On weighted $K_3$ ($1<2<3$), $\chi_{K_3} = (+1, +1, -1)$ on edges $((1,2),(2,3),(1,3))$ satisfies $d_0^*\chi_{K_3} = 0$; feasibility $|t|\le w_e$ for all three edges is $|t| \le \min(w_{12},w_{23},w_{13})$, and the dual objective is $\frac{1}{2}(t+t-t) = \frac{1}{2}t$, yielding~\eqref{eq:phi1-K3w} (attained by $c=(0,0,\frac{1}{2})$, $(0,\frac{1}{2},\frac{1}{2})$, and $(0,\frac{1}{2},1)$ according to whether $w_{12}$, $w_{23}$, or $w_{13}$ is minimal). On unit-weighted $C_n$, $|t|\le 1$ and $\langle\omega_\pi, t\chi_{C_n}\rangle = \frac{1}{2} t I_\pi$, whose maximum over $t\in[-1,1]$ is $|I_\pi|/2$, proving~\eqref{eq:phi1-Cn}.
+\end{proof}
+
+\subsection{Part (b): \texorpdfstring{$\ell_\infty$}{l-infinity} Cycle-Imbalance Minimax Theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:minimax}\textup{(b)}]
+Fix $\mu \ge 0$. A potential $c \in \mathbb{R}^L$ satisfies $|\frac{1}{2} - (c_k - c_j)| \le \mu$ on every oriented edge $e = (j\to k) \in E$ if and only if it satisfies the system of difference constraints
+\begin{equation}
+  \label{eq:diff-constraints}
+  c_k - c_j \le \frac{1}{2} + \mu \qquad\text{and}\qquad c_j - c_k \le -\frac{1}{2} + \mu
+  \qquad \forall (j\to k)\in E.
+\end{equation}
+Form the bidirected auxiliary graph $\vec{G}_\mu$ with vertex set $V$ and, for each $e = (j\to k)\in E$, a forward arc $(j\to k)$ of weight $\ell_\mu(j\to k) := \frac{1}{2} + \mu$ and a backward arc $(k\to j)$ of weight $\ell_\mu(k\to j) := -\frac{1}{2} + \mu$. By the classical shortest-path feasibility theorem for difference constraints~\cite{Karp1978,AMO1993} (proved directly by adding a super-source $s_0$ with zero-weight arcs to every $v\in V$: if $\vec{G}_\mu$ has no negative directed cycle, setting $c_v$ to the minimum directed walk weight from $s_0$ to $v$ satisfies~\eqref{eq:diff-constraints}; conversely, summing~\eqref{eq:diff-constraints} along any directed cycle $W$ forces $\ell_\mu(W) \ge 0$), the system~\eqref{eq:diff-constraints} has a solution $c \in \mathbb{R}^L$ if and only if every directed simple cycle $W$ in $\vec{G}_\mu$ has nonnegative total weight $\ell_\mu(W) \ge 0$.
+
+Every $2$-cycle $j \to k \to j$ has weight $(\frac{1}{2}+\mu) + (-\frac{1}{2}+\mu) = 2\mu \ge 0$. Every simple directed cycle $W$ of length $|W| \ge 3$ corresponds to a traversal of a simple undirected cycle $C$ of $G$, using $n_+(C)$ forward arcs and $n_-(C)$ backward arcs (or, for the reverse traversal, $n_-(C)$ forward and $n_+(C)$ backward arcs). Its total weight is
+\[
+  \ell_\mu(W) = \frac{n_+(C) - n_-(C)}{2} + \mu |C|,
+\]
+and for the reverse traversal $\ell_\mu(W^{\mathrm{rev}}) = \frac{n_-(C)-n_+(C)}{2} + \mu |C|$. Both are nonnegative if and only if $\mu \ge |n_+(C) - n_-(C)|/(2|C|)$. Taking the maximum over all simple cycles $C$ of $G$ gives~\eqref{eq:phiinf-exact}.
+
+On $K_L$ ($L\ge 2$), because $\pi$ is acyclic, every simple cycle $C$ of length $k \in \{3,\dots,L\}$ contains at least one forward edge and at least one backward edge, so $|n_+(C) - n_-(C)| \le k - 2$, whence $\frac{|n_+(C)-n_-(C)|}{2k} \le \frac{k-2}{2k} \le \frac{L-2}{2L}$. Equality is attained by the Hamiltonian cycle $1\to 2\to\dots\to L\to 1$ ($n_+ = L-1, n_- = 1$), yielding~\eqref{eq:phiinf-KL}. Explicitly, $c_k^{(\infty)} = (k-1)/L$ satisfies $c_k^{(\infty)}-c_j^{(\infty)} = (k-j)/L \in [1/L, (L-1)/L]$, so $|\frac{1}{2}-(c_k^{(\infty)}-c_j^{(\infty)})| \le \frac{L-2}{2L}$. For an odd cycle $C_{2q+1}$, $|I_\pi(C_{2q+1})|$ is an odd integer in $\{1, 3, \dots, 2q-1\}$, attaining $1$ under the alternating ordering ($1<3<\dots<2q-1<2<4<\dots<2q<2q+1$, where $n_+=q+1, n_-=q$) and $2q-1$ under the cyclic staircase ($1<\dots<2q+1$).
+\end{proof}
+
+\subsection{Part (c): \texorpdfstring{$\ell_2$}{l2} Hodge Harmonic Projection}
+
+\begin{proof}[Proof of Theorem~\ref{thm:minimax}\textup{(c)}]
+Let $W = \operatorname{diag}(w_e)_{e\in E}$ be the positive diagonal edge-weight matrix. The weighted $\ell_2^2$ objective $F(c) := \langle \omega_\pi - d_0 c,\, W(\omega_\pi - d_0 c)\rangle$ is convex quadratic in $c$, so its global minimizers satisfy the normal equations
+\[
+  d_0^* W d_0 c^{(2)} = d_0^* W \omega_\pi.
+\]
+Here $L_{G,w} := d_0^* W d_0$ is the weighted graph Laplacian of $G$, and since $(d_0 c)(j\to k) = c_k - c_j$ has incidence entry $+1$ at $k$ and $-1$ at $j$,
+\[
+  (d_0^* W \omega_\pi)(v)
+  = \frac{1}{2}\sum_{u<v:\,\{u,v\}\in E} w_{uv} - \frac{1}{2}\sum_{u>v:\,\{u,v\}\in E} w_{uv}
+  = \frac{1}{2}\delta_\pi(v)
+\]
+is half the weighted in-degree minus out-degree at vertex $v$. Since $\delta_\pi \perp \ker(L_{G,w})$, setting $c^{(2)} = \frac{1}{2} L_{G,w}^+ \delta_\pi$ yields
+\[
+  \Phi_2^*(G,w;\pi)^2 = \langle\omega_\pi, W\omega_\pi\rangle - \langle c^{(2)}, L_{G,w} c^{(2)}\rangle
+  = \frac{1}{4}\sum_{e\in E} w_e - \frac{1}{4}\delta_\pi^\top L_{G,w}^+ \delta_\pi,
+\]
+proving~\eqref{eq:phi2-hodge}.
+
+On unit-weighted $K_L$ ($L\ge 2$), $L_{K_L} = L\Id - \mathbf{1}\mathbf{1}^\top$ acts as multiplication by $L$ on $\mathbf{1}^\perp$, and $\delta_\pi(k) = (k-1) - (L-k) = 2k - L - 1 \in \mathbf{1}^\perp$ (for $k = 1,\dots,L$). Thus $c_k^{(2)} = \frac{2k-L-1}{2L}$ satisfies $c_k^{(2)} - c_j^{(2)} = (k-j)/L$. Grouping pairs by $d = k - j \in \{1,\dots,L-1\}$ (each occurring $L - d$ times) gives
+\[
+  \Phi_2^*(K_L, \mathbf{1})^2
+  = \sum_{d=1}^{L-1} (L - d)\Bigl(\frac{1}{2} - \frac{d}{L}\Bigr)^2
+  = \frac{L(L-1)}{8} - \frac{1}{L}\cdot\frac{L(L^2-1)}{6} + \frac{1}{L^2}\cdot\frac{L^2(L^2-1)}{12}
+  = \frac{(L-1)(L-2)}{24},
+\]
+using $\sum_{d=1}^{L-1}(L-d)d = \frac{L(L^2-1)}{6}$ and $\sum_{d=1}^{L-1}(L-d)d^2 = \frac{L^2(L^2-1)}{12}$, proving~\eqref{eq:phi2-KL}. Finally, on any unit-weighted cycle $C_n$, $\ker(d_0^*)$ is $1$-dimensional and spanned by the unit vector $u_C := \chi_C/\sqrt{n}$; hence the orthogonal projection of $\omega_\pi$ onto $\ker(d_0^*)$ has squared norm $|\langle \omega_\pi, u_C\rangle|^2 = (\frac{1}{2}I_\pi)^2/n = I_\pi^2/(4n)$.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:lattices} and~\ref{thm:dressing}: Lattice Dichotomy and Single-Step Product Dressing}
+\label{sec:dressing}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattices}]
+\textbf{(a)} On the path $P_m$ (edges $\{j,j+1\}$, $j=1,\dots,m-1$), Theorem~\ref{thm:cohomology}(b)(i) yields a unique centered potential $c_\pi$ obeying $c_\pi(j+1) - c_\pi(j) = +\frac{1}{2}$ if $\pi^{-1}(j) < \pi^{-1}(j+1)$ and $-\frac{1}{2}$ otherwise. Since $m \ge 2$, adjacent vertices differ by $\pm\frac{1}{2}$, so $\osc(c_\pi) \ge \frac{1}{2}$, with equality if and only if the step signs strictly alternate ($+,-,+,-,\dots$ or $-,+,-,+,\dots$), i.e., $\pi$ induces an alternating orientation along $P_m$ (a linear extension of the bipartite/brickwall partial order). At the opposite extreme, summing $m-1$ steps of magnitude $\frac{1}{2}$ gives $\osc(c_\pi) \le \frac{m-1}{2}$, with equality if and only if all $m-1$ signs coincide (sequential staircase $1<2<\dots<m$ or its reverse), where $c_j = \pm\frac{2j-m-1}{4}$.
+
+\textbf{(b)} On the periodic ring $C_N$ with unit weights $w_e = 1$, Theorem~\ref{thm:minimax}(a)(iii) gives $\Phi_1^*(C_N,\mathbf{1};\pi) = |I_\pi|/2$. Under cyclic staircase ordering $1<2<\dots<N$, edges $(1,2),\dots,(N-1,N)$ are forward and $(1,N)$ is backward along $1\to 2\to\dots\to N\to 1$, so $|I_\pi| = N-2$ and $\Phi_1^* = \frac{N-2}{2}$; $c = (0,\dots,0,\frac{1}{2})$ achieves $\Phi_1(c) = (N-2)\cdot\frac{1}{2}$ with minimal $\osc(c) = \frac{1}{2}$, whereas $c_j = (j-1)/N$ achieves $\Phi_1^*$, $\Phi_\infty^* = \frac{N-2}{2N}$, and $\Phi_2^* = \frac{N-2}{2\sqrt{N}}$ simultaneously with $\osc(c) = \frac{N-1}{N}$. On even rings $C_{2m}$, bipartite ordering puts odd bonds before even bonds, giving $n_+ = n_- = m$ and $\Phi_1^* = 0$. On odd rings $C_{2m+1}$, placing odd-indexed bonds $\{1,3,\dots,2m-1\}$ before $\{2,4,\dots,2m,2m+1\}$ orients edges $(1,2),(3,4),\dots,(2m-1,2m)$ and $(2m,2m+1)$ forward ($m+1$ edges) and $(2,3),\dots,(2m-2,2m-1)$ and $(1,2m+1)$ backward ($m$ edges), giving $|I_\pi| = 1$ and $\Phi_1^* = \frac{1}{2}$ (a $(2m+1)$-fold reduction relative to $\frac{2m+1}{2}$).
+
+\textbf{(c)} Grouping mutually commuting terms into $L$ Hermitian layer operators $H_\alpha = \sum_{e\in\mathcal{L}_\alpha} h_e$ preserves $e^{-i\tau H_\alpha} = \prod_{e\in\mathcal{L}_\alpha} e^{-i\tau h_e}$ identically and yields an $L$-term decomposition $H = \sum_{\alpha=1}^L H_\alpha$ whose quotient non-commutativity graph on $\{1,\dots,L\}$ is $K_L$ for the listed lattice partitions. Applying Theorem~\ref{thm:minimax}(a)(i) gives the isotropic formula with $\osc(c)=\frac{1}{2}$, Theorem~\ref{thm:minimax}(a)(ii) gives the anisotropic $L=3$ formula with $\osc(c) \in \{\frac{1}{2}, 1\}$ (applying equally to any coarse $3$-block sub-Hamiltonian split such as $1\mathrm{D}$ $J_1$--$J_2$), and the LP~\eqref{eq:phi1-dual} gives exact weighted constants for $L \ge 4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dressing}]
+\textbf{(a)} Let $G_{\exp} := G_{\exp}(\tau;c) = e^{i\tau K(c)}$, $G_{\mathrm{prod}} := G_{\mathrm{prod}}(\tau;c) = \prod_{m=L}^1 e^{i\tau c_m H_m}$, and $W := G_{\mathrm{prod}} G_{\exp}^*$. By definition,
+\[
+  S_1^{\mathrm{dress}}(\tau, r; c) = G_{\mathrm{prod}}\, S_1(\tau)^r\, G_{\mathrm{prod}}^*
+  = W\, \widetilde{S}_1(\tau; c)^r\, W^*.
+\]
+Writing $S_1^{\mathrm{dress}}(\tau,r;c) - e^{-itH} = \bigl(W \widetilde{S}_1(\tau;c)^r W^* - \widetilde{S}_1(\tau;c)^r\bigr) + \bigl(\widetilde{S}_1(\tau;c)^r - e^{-itH}\bigr)$, the first term satisfies
+\[
+  \bigl\|W X W^* - X\bigr\| = \bigl\|(W - \Id) X W^* + X(W^* - \Id)\bigr\| \le 2\|W - \Id\|
+  = 2\bigl\|G_{\mathrm{prod}}(\tau;c) - G_{\exp}(\tau;c)\bigr\|
+\]
+for any unitary $X = \widetilde{S}_1(\tau;c)^r$. Because $G_{\mathrm{prod}}(\tau;c) = \prod_{m=L}^1 e^{-i\tau(-c_m H_m)}$ is literally a single-step first-order Lie--Trotter formula for $G_{\exp}(\tau;c) = e^{-i\tau\sum_{m=1}^L (-c_m H_m)}$, the standard single-step commutator bound of Childs--Su--Tran--Wiebe--Zhu~\cite{CSTWZ2021} gives
+\[
+  \bigl\|G_{\mathrm{prod}}(\tau;c) - G_{\exp}(\tau;c)\bigr\|
+  \le \frac{\tau^2}{2}\sum_{1\le j<k\le L}\bigl\|[-c_j H_j, -c_k H_k]\bigr\|
+  = \frac{\tau^2}{2}\sum_{1\le j<k\le L}|c_j c_k|\,\|[H_j, H_k]\|.
+\]
+Multiplying by $2$ and combining with Theorem~\ref{thm:duhamel}(b), eq.~\eqref{eq:conj-step}, with $\tau = t/r$ yields~\eqref{eq:dressed-bound}.
+
+\textbf{(b)--(c)} Part~(b) is immediate from~\eqref{eq:dressed-bound} when $D_1(c) = 0$. For part~(c), when $V = V_1 \sqcup V_2$ ($V_1 < V_2$) and $c|_{V_1} = 0$, $c|_{V_2} = \frac{1}{2}$, every pair $(j,k)$ with $c_j c_k \neq 0$ lies inside $V_2 \times V_2$, where $[H_j,H_k] = 0$ by bipartiteness; hence $G_{\mathrm{prod}}(\tau;c) = e^{i\frac{\tau}{2}\sum_{k\in V_2} H_k} = G_{\exp}(\tau;c)$ and $S_1^{\mathrm{dress}}(\tau,r;c) = S_2^{\mathrm{rev}}(\tau)^r$.
+\end{proof}
+
+\begin{remark}[Symmetric Two-Half-Step Dressing]
+\label{rem:sym-dress}
+Replacing $G_{\mathrm{prod}}(\tau;c)$ by the symmetric product $G_{\mathrm{sym}}(\tau;c) := (\prod_{m=1}^L e^{i\frac{\tau}{2}c_m H_m})(\prod_{m=L}^1 e^{i\frac{\tau}{2}c_m H_m})$ cancels the $O(\tau^2)$ product-gauge defect completely (at constant $O(1)$ gate overhead independent of $r$), improving the last term of~\eqref{eq:dressed-bound} from $O(t^2/r^2)$ to $O(t^3/r^3)$ via the second-order Strang bound of~\cite{CSTWZ2021}.
+\end{remark}
+
+\section{Certified Tables and Quantum Many-Body Benchmarks}
+\label{sec:benchmarks}
+
+All analytical constants in Tables~\ref{tab:KL}--\ref{tab:lattices} are certified via exact zero-float SymPy/rational arithmetic (\path{src/verify_zero_float.py}, \texttt{AST=(0,0,0)}) and $75$-digit \texttt{mpmath.iv} interval arithmetic (\path{src/hp_certify.py}). All quantum spin-chain benchmarks in Tables~\ref{tab:k3-pauli}--\ref{tab:frustrated} are computed via IEEE-754 double-precision matrix exponentials (\texttt{scipy.linalg.expm}) and archived in \path{data/certificates.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $75$-dps interval-certified linear-gauge constants on unit-weighted complete graphs $K_L$ (Theorem~\ref{thm:minimax}): $\ell_1$ constant $\Phi_1^*(K_L) = \frac{1}{2}\lfloor(L-1)^2/4\rfloor$ vs.\ standard Childs constant $\frac{L(L-1)}{4}$, $\ell_\infty$ minimax constant $\Phi_\infty^*(K_L) = \frac{L-2}{2L}$ vs.\ $\frac{1}{2}$, and $\ell_2$ Hodge constant $\Phi_2^*(K_L) = \sqrt{(L-1)(L-2)/24}$ vs.\ $\sqrt{L(L-1)/8}$.}
+\label{tab:KL}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$L$ & Std $\ell_1$ & $\Phi_1^*$ & Gain $\ell_1$ & $\Phi_\infty^*$ & Gain $\ell_\infty$ & Std $\ell_2$ & $\Phi_2^*$ & Gain $\ell_2$ \\
+\midrule
+2  &  0.50 &  0.00 & $\infty$ & 0.000000 & $\infty$ & 0.500000 & 0.000000 & $\infty$ \\
+3  &  1.50 &  0.50 & $3.000\times$ & 0.166667 & $3.000\times$ & 0.866025 & 0.288675 & $3.000\times$ \\
+4  &  3.00 &  1.00 & $3.000\times$ & 0.250000 & $2.000\times$ & 1.224745 & 0.500000 & $2.449\times$ \\
+5  &  5.00 &  2.00 & $2.500\times$ & 0.300000 & $1.667\times$ & 1.581139 & 0.707107 & $2.236\times$ \\
+6  &  7.50 &  3.00 & $2.500\times$ & 0.333333 & $1.500\times$ & 1.936492 & 0.912871 & $2.121\times$ \\
+8  & 14.00 &  6.00 & $2.333\times$ & 0.375000 & $1.333\times$ & 2.645751 & 1.322876 & $2.000\times$ \\
+10 & 22.50 & 10.00 & $2.250\times$ & 0.400000 & $1.250\times$ & 3.354102 & 1.732051 & $1.936\times$ \\
+12 & 33.00 & 15.00 & $2.200\times$ & 0.416667 & $1.200\times$ & 4.062019 & 2.140872 & $1.897\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Graph-cohomology classification of standard unit-weighted quantum lattice decompositions (Theorems~\ref{thm:cohomology}--\ref{thm:lattices}). Here $\osc(c)$ reports the minimum oscillation among $\ell_1$-optimal gauges (for $C_N$ cyclic staircase, $c=(0,\dots,0,\frac{1}{2})$ achieves $\Phi_1^*$ with $\osc = \frac{1}{2}$, while $c_j=(j-1)/N$ achieves $\Phi_1^*, \Phi_\infty^*, \Phi_2^*$ simultaneously with $\osc = \frac{N-1}{N}$). Anisotropic $L=3$ and $L=4$ benchmarks appear in Table~\ref{tab:frustrated}.}
+\label{tab:lattices}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Lattice / Ordering & Graph $G$ & $\Phi_1^*$ & $\Phi_\infty^*$ & $\Phi_2^*$ & $\osc(c)$ & $\ell_1$ Gain \\
+\midrule
+1D chain (brickwall, $L=2$) & $K_2$ (bipartite) & $0$ & $0$ & $0$ & $1/2$ & $\infty$ \\
+1D open chain (staircase, $m$ bonds) & $P_m$ (tree, $b_1=0$) & $0$ & $0$ & $0$ & $(m-1)/2$ & $\infty$ \\
+1D periodic even ring $C_{2m}$ (brickwall) & $C_{2m}$ (bipartite) & $0$ & $0$ & $0$ & $1/2$ & $\infty$ \\
+1D periodic odd ring $C_{2m+1}$ (alt.) & $C_{2m+1}$ (non-bip.) & $1/2$ & $\frac{1}{4m+2}$ & $\frac{1}{2\sqrt{2m+1}}$ & $1/2$ & $2m+1$ \\
+1D periodic ring $C_N$ (cyclic stair.) & $C_N$ (unbalanced) & $\frac{N-2}{2}$ & $\frac{N-2}{2N}$ & $\frac{N-2}{2\sqrt{N}}$ & $1/2$ & $\frac{N}{N-2}$ \\
+2D honeycomb ($L=3$ commuting layers) & $K_3$ (non-bip.) & $1/2$ & $1/6$ & $1/\sqrt{12}$ & $1/2$ & $3.000\times$ \\
+2D square ($L=4$ bond layers) & $K_4$ (non-bip.) & $1$ & $1/4$ & $1/2$ & $1/2$ & $3.000\times$ \\
+2D triangular / 3D cubic ($L=6$) & $K_6$ (non-bip.) & $3$ & $1/3$ & $\sqrt{5/6}$ & $1/2$ & $2.500\times$ \\
+4D hypercubic ($L=8$ bond layers) & $K_8$ (non-bip.) & $6$ & $3/8$ & $\sqrt{7}/2$ & $1/2$ & $2.333\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $\mathfrak{su}(2)$ $K_3$ Pauli benchmark $H = \lambda_1 X + \lambda_2 Y + \lambda_3 Z$ (Theorem~\ref{thm:cohomology}(c), $t=2.0$, $r=200$). Left block: $75$-dps interval verification of the Floquet shift slope $\lambda_1\lambda_2\lambda_3/E$ (matching $(E - E_{\mathrm{eff}}(\tau))/\tau$ at $\tau=10^{-12}$ to $<2.6\times 10^{-12}$) and asymptotic gain vs.\ Childs~\eqref{eq:childs-S1}. Right block: exact unitary errors of raw $S_1^r$ and single-step dressed $S_1^{\mathrm{dress}}$ compared against our non-perturbative dressed bound~\eqref{eq:dressed-bound} and Childs~\eqref{eq:childs-S1}.}
+\label{tab:k3-pauli}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$(\lambda_1,\lambda_2,\lambda_3)$ & $\frac{\lambda_1\lambda_2\lambda_3}{E}$ & Asymp.\ Gain & Raw Err & Dressed Err & Dressed UB & Childs UB & Finite-$r$ Gain \\
+\midrule
+$(1, 1, 1)$   & 0.577350 & $5.196\times$  & 0.01199 & 0.01162 & 0.01232 & 0.06000 & $4.87\times$ \\
+$(2, 1, 1)$   & 0.816497 & $6.124\times$  & 0.02017 & 0.01648 & 0.01803 & 0.10000 & $5.55\times$ \\
+$(3, 2, 1)$   & 1.603567 & $6.860\times$  & 0.03672 & 0.03258 & 0.03824 & 0.22000 & $5.75\times$ \\
+$(1, 1, 0.1)$ & 0.070535 & $17.013\times$ & 0.00258 & 0.00144 & 0.00169 & 0.02400 & $14.20\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{1D anisotropic XXZ spin-chain benchmarks ($h_{j,j+1} = X_j X_{j+1} + Y_j Y_{j+1} + 0.7 Z_j Z_{j+1}$, $t=1.5$, $\dim = 64$ for $N=6$ and $\dim = 32$ for $N=5$). On open chains ($b_1=0$), single-step product dressing $S_1^{\mathrm{dress}}$ upgrades brickwall, sequential staircase, and arbitrary permutation $[0,3,1,4,2]$ to exact $O(1/r^2)$ scaling (halving $\tau$ reduces dressed error by $3.99\times$--$4.00\times$; for permutation $[0,3,1,4,2]$, the centered tree potential $c_\pi = (-\frac{1}{2},0,\frac{1}{2},0,\frac{1}{2})$ in bond index order acts only on the mutually commuting even bonds $\{0,2,4\}$, so $G_{\mathrm{prod}} = G_{\exp}$ identically). On the periodic odd ring $C_5$, alternating ordering cuts $\Phi_1^*$ by $3.0\times$ and reduces dressed error by $2.95\times$ at $r=160$ relative to cyclic staircase.}
+\label{tab:1d-chains}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+Regime & $r$ & Raw Err & Exp-Dr.\ Err & Prod-Dr.\ Err & Undr.\ UB & Prod-Dr.\ UB & Childs UB \\
+\midrule
+Open $N=6$ brickwall ($L=2$) & 20  & 0.12813 & 0.02825 & 0.02825 & 0.5765 & 0.2776 & 0.9886 \\
+                             & 40  & 0.06318 & 0.00705 & 0.00705 & 0.2193 & 0.0694 & 0.4943 \\
+                             & 80  & 0.03142 & 0.00176 & 0.00176 & 0.0923 & 0.0174 & 0.2472 \\
+                             & 160 & 0.01567 & 0.00044 & 0.00044 & 0.0418 & 0.0043 & 0.1236 \\
+\midrule
+Open $N=6$ staircase ($L=5$) & 20  & 0.62516 & 0.02809 & 0.04265 & 1.3473 & 0.7037 & 1.2664 \\
+                             & 40  & 0.31534 & 0.00699 & 0.01067 & 0.5107 & 0.1759 & 0.6332 \\
+                             & 80  & 0.15781 & 0.00175 & 0.00267 & 0.2140 & 0.0440 & 0.3166 \\
+                             & 160 & 0.07887 & 0.00044 & 0.00067 & 0.0966 & 0.0110 & 0.1583 \\
+\midrule
+Open $N=6$ perm.\ $[0,3,1,4,2]$ & 40  & 0.16053 & 0.00695 & 0.00695 & 0.3206 & 0.0961 & 0.6332 \\
+                                & 160 & 0.03987 & 0.00043 & 0.00043 & 0.0622 & 0.0060 & 0.1583 \\
+\midrule
+Periodic $C_5$ cyclic stair.\ & 40  & 0.24495 & 0.24458 & 0.24458 & 0.5213 & 0.3988 & 0.7915 \\
+                              & 160 & 0.06042 & 0.06025 & 0.06025 & 0.1009 & 0.0698 & 0.1979 \\
+Periodic $C_5$ alternating    & 40  & 0.08934 & 0.08259 & 0.08261 & 0.4914 & 0.3094 & 0.7915 \\
+                              & 160 & 0.02208 & 0.02046 & 0.02046 & 0.0950 & 0.0490 & 0.1979 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Non-bipartite frustrated many-body benchmarks ($r=120$): (top) $2\mathrm{D}$ isotropic honeycomb torus ($N=8$, $\dim=256$, $t=1.0$, $L=3$ mutually commuting $2$-qubit bond matchings forming exact isotropic $K_3$ with $c^*=(0,0,\frac{1}{2})$, where $G_{\mathrm{prod}} = G_{\exp}$ identically); (middle) $1\mathrm{D}$ frustrated $J_1$--$J_2$ Heisenberg chain ($N=6$, $\dim=64$, $t=1.5$, coarse $3$-block sub-Hamiltonian split $H_1$ odd NN, $H_2$ even NN, $H_3 = J_2\sum_j h_{j,j+2}$, weighted $K_3$ with optimal gauge from Theorem~\ref{thm:minimax}(a)(ii)); (bottom) $2\mathrm{D}$ $2\times 3$ transverse-field XXZ square cluster ($N=6$, $\dim=64$, $t=1.5$, $L=4$ mutually commuting layers forming weighted $K_4$: horizontal even/odd bonds, vertical rungs, and transverse field $0.6\sum_i X_i$). Here $\ell_1$ Ratio denotes $\Phi_1(0)/\Phi_1(c) = (\frac{1}{2}\sum_{j<k} w_{jk})/\Phi_1(c)$; on the $2\times 3$ $K_4$ cluster, LP~\eqref{eq:phi1-dual} certifies that the Max-Cut step $c=(0,0,\frac{1}{2},\frac{1}{2})$ is globally $\ell_1$-optimal ($\Phi_1(c)=\Phi_1^*$), whereas the Hodge linear gauge is suboptimal in $\ell_1$ yet yields slightly smaller actual operator error due to vector cancellation in $D_1(c)$.}
+\label{tab:frustrated}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model / Gauge & $\ell_1$ Ratio & Raw Err & Prod-Dr.\ Err & Undr.\ UB & Prod-Dr.\ UB & Childs UB \\
+\midrule
+2D honeycomb ($N=8$, $L=3$ comm.) & $3.000\times$ & 0.11736 & 0.10233 & 0.2737 & 0.2070 & 0.5628 \\
+\midrule
+1D $J_1$--$J_2$ $3$-block ($J_2 = 0.10$) & $9.520\times$ & 0.02625 & 0.00772 & 0.0953 & 0.0427 & 0.2686 \\
+1D $J_1$--$J_2$ $3$-block ($J_2 = 0.25$) & $5.189\times$ & 0.04345 & 0.02439 & 0.1487 & 0.0914 & 0.3660 \\
+1D $J_1$--$J_2$ $3$-block ($J_2 = 0.50$, MG) & $3.746\times$ & 0.09350 & 0.07946 & 0.2437 & 0.1757 & 0.5284 \\
+1D $J_1$--$J_2$ $3$-block ($J_2 = 1.00$) & $4.190\times$ & 0.09345 & 0.09158 & 0.3321 & 0.2572 & 0.8532 \\
+\midrule
+2D $2\times 3$ $K_4$ (Max-Cut = LP opt.) & $4.571\times$ & 0.07776 & 0.07694 & 0.2325 & 0.1400 & 0.5749 \\
+2D $2\times 3$ $K_4$ (Hodge linear)  & $3.282\times$ & 0.07776 & 0.07233 & 0.2688 & 0.1570 & 0.5749 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three quantitative observations stand out from Tables~\ref{tab:k3-pauli}--\ref{tab:frustrated}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+  \item \emph{Exactness on $K_3$:} In Table~\ref{tab:k3-pauli}, our non-perturbative dressed bound~\eqref{eq:dressed-bound} tracks the true unitary error within $6\%$--$17\%$ across all four couplings ($0.01232$ vs.\ $0.01162$ at $(1,1,1)$; $0.00169$ vs.\ $0.00144$ at $(1,1,0.1)$), outperforming Childs's bound~\eqref{eq:childs-S1} by $4.87\times$--$14.20\times$ at finite $r=200$ and $5.20\times$--$17.01\times$ asymptotically.
+  \item \emph{Staircase second-order upgrade:} On the open $N=6$ XXZ chain in sequential staircase ordering ($L=5$, Table~\ref{tab:1d-chains}), raw first-order Trotter error is $0.07887$ at $r=160$ ($5\times$ worse than brickwall due to the $O(m^2)$ staircase boundary ramp). Prepending and appending our single-step fractional layer $G_{\mathrm{prod}}(\tau;c^*)$ collapses the error by $117.7\times$ to $0.00067$ (with $3.99\times$--$4.00\times$ error drops upon doubling $r$), and lowers the rigorous bound to $0.0110$ ($14.4\times$ below Childs's $0.1583$).
+  \item \emph{Frustrated non-bipartite gains:} On the $N=8$ ($\dim=256$) $2\mathrm{D}$ honeycomb torus with $L=3$ mutually commuting bond matchings (Table~\ref{tab:frustrated}), the isotropic $K_3$ gauge $c^*=(0,0,\frac{1}{2})$ achieves the exact $3.000\times$ $\ell_1$ reduction, preserves $G_{\mathrm{prod}} = G_{\exp}$ identically, and tightens the finite-$r$ bound $2.72\times$ ($0.2070$ vs.\ $0.5628$). On the $1\mathrm{D}$ $J_1$--$J_2$ $3$-block split at $J_2 = 0.10$, the weighted-$K_3$ formula~\eqref{eq:phi1-K3w} cuts the $\ell_1$ drift constant by $9.520\times$ and reduces actual error $3.4\times$ ($0.02625 \to 0.00772$) with dressed bound $0.0427$ ($6.29\times$ below Childs's $0.2686$). On the $2\mathrm{D}$ $2\times 3$ $K_4$ cluster, LP~\eqref{eq:phi1-dual} certifies the Max-Cut step gauge as globally $\ell_1$-optimal ($4.571\times$ ratio, $4.11\times$ finite-$r$ bound tightening: $0.1400$ vs.\ $0.5749$).
+\end{enumerate}
+
+\section{Discussion and Open Problems}
+\label{sec:discussion}
+
+We have established a complete graph-cohomological theory of linear-gauge first-order Trotter error interference, connecting the non-commutativity topology $H^1(G;\mathbb{R})$ directly to non-perturbative bulk--boundary decompositions, exact LP/minimax/Hodge constants, and single-step product boundary dressing. Three open directions emerge naturally:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+  \item \emph{Second-order and higher-order cohomological obstructions:} For $S_2(\tau)$, the leading $O(\tau^3)$ error lies in the degree-$3$ component $\Lie_G^{(3)}$ of the graph Lie algebra and can be modified by quadratic gauges $K_2 = \sum_{j<k} \beta_{jk} i[H_j,H_k]$. Determining the analogous $2$-cochain obstruction and minimax constants for $S_2(\tau)^r$ remains open.
+  \item \emph{Local-observable boundary locality on staircases:} On an open $1\mathrm{D}$ chain in staircase ordering, the global gauge generator $K(c_{\mathrm{stair}})$ has norm $O(m^2)$, yet shifting $c_j \mapsto c_j - c_x$ leaves $D_1(c)$ invariant while making the local gauge near site $x$ independent of $m$. Combining Theorem~\ref{thm:duhamel} with Lieb--Robinson bounds to prove an $m$-independent boundary error for local observables on staircase circuits is a natural next step.
+  \item \emph{Optimal term ordering for weighted non-bipartite graphs:} While Theorem~\ref{thm:minimax} gives the exact $\Phi_1^*, \Phi_\infty^*, \Phi_2^*$ for any fixed ordering $\pi$, minimizing $\Phi_1^*(G,w;\pi)$ or $\Phi_\infty^*(G;\pi)$ over all $\pi \in S_L$ on general weighted non-bipartite graphs (such as quantum-chemistry Hamiltonians) connects Trotter scheduling to minimum feedback arc sets and cycle-imbalance optimization.
+\end{enumerate}
+
+\appendix
+\section{Summary of Machine-Checked Verification Artifacts}
+\label{app:verification}
+
+The open MIT verification suite,
+\begin{center}
+  \url{https://github.com/lluiseriksson/trotter-cohomology-lean4},
+\end{center}
+provides four independent check layers:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Layer 1 (SymPy zero-float, \path{src/verify_zero_float.py}):} Enforces \texttt{AST=(0,0,0)} zero floating-point usage and certifies $10/10$ exact symbolic identities: $O(s^2)$ BCH gauge drift ($L=2,3,4$); $\mathbb{C}^2$ spectral-arc saturation $4\sin^2(\Delta/2)$; exact $\mathfrak{su}(2)$ $K_3$ trace, $E_{\mathrm{eff}}(\tau)$ Taylor series, and commutant match $D_1(c^*) = -i\frac{\lambda_1\lambda_2\lambda_3}{E^2}H$; exact primal--dual $\Phi_1^*(K_L,\mathbf{1})$ with Toeplitz circulation ($L=2,\dots,12$); weighted $K_3$ in all three regimes; $\Phi_\infty^*(K_L)$ and alternating odd cycles ($q=1,\dots,6$); Hodge normal equations and closed-form $\Phi_2^*(K_L)^2 = (L-1)(L-2)/24$ (both $L=2,\dots,12$ and general symbolic $L$); path oscillation and cycle Hodge residuals; Duhamel integral weights $(1, 1/6, 1/3)$; and $L=2$ Layden specialization.
+  \item \textbf{Layer 2 ($75$-dps \texttt{mpmath.iv} + ED, \path{src/hp_certify.py}):} Certifies Tables~\ref{tab:KL}--\ref{tab:frustrated} (including the $N=8$ $\dim=256$ commuting honeycomb torus and LP-certified $2\times 3$ $K_4$ cluster) and verifies non-perturbative bounds~\eqref{eq:conj-step}, \eqref{eq:raw-bulk-boundary}, and~\eqref{eq:dressed-bound} across all spin-chain models.
+  \item \textbf{Layer 3 (Lean~4.36.0 pure-\texttt{Init}, \path{lean/TrotterCohomology/CoreAlgebra.lean}):} Machine-checks $36/36$ universal theorems strictly in \texttt{['Quot.sound', 'propext']} (\texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{lake build --wfail}): finite-sum algebra (\path{finSum_congr}, \path{finSum_add}, \path{finSum_sub}, \path{finSum_const}, \path{finSum_scale}, \path{finSum_telescope}, \path{finSum_mono}); universal $\mathbb{Z}_2$ odd-cycle obstruction (\path{sign_sum_parity}, \path{odd_cycle_obstruction}, \path{cycle_coboundary_zero}); universal $K_L$ Toeplitz dual circulation boundedness, even/odd row and column sums, zero total cross-cut sum, and balanced bipartition edge count (\path{kl_bipartite_edge_count}); weighted $K_3$ lower bound; universal $K_L$ $\ell_\infty$ Hamiltonian-cycle lower bound and primal attainment; universal closed-form $K_L$ $\ell_2^2$ Hodge identity (\path{kl_hodge_l2_closed}); exact $\mathfrak{su}(2)$ $K_3$ commutant and norm identities; and universal gain/crossover bounds.
+  \item \textbf{Layer 4 (Regression suite, \path{tests/test_trotter_cohomology.py}):} Runs $12/12$ \texttt{pytest -v -W error} tests including \texttt{-O --check} replays, $200$ random spectral-arc tests, $60$ random non-perturbative Duhamel/dressing tests, $40$ random tree/odd-cycle LP tests, and LaTeX-vs-JSON table consistency.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AMO1993}
+R.~K.~Ahuja, T.~L.~Magnanti, and J.~B.~Orlin,
+\emph{Network Flows: Theory, Algorithms, and Applications},
+Prentice Hall, Englewood Cliffs, NJ (1993).
+
+\bibitem{Bhatia1997}
+R.~Bhatia,
+\emph{Matrix Analysis},
+Graduate Texts in Mathematics, Vol.~169, Springer, New York (1997).
+
+\bibitem{Chen2025}
+Y.-H.~Chen,
+``Trotter error time scaling separation via commutant decomposition,''
+\emph{Phys.\ Rev.\ A} \textbf{111}, 022612 (2025); arXiv:2409.16634.
+
+\bibitem{CSTWZ2021}
+A.~M.~Childs, Y.~Su, M.~C.~Tran, N.~Wiebe, and S.~Zhu,
+``Theory of Trotter error with commutator scaling,''
+\emph{Phys.\ Rev.\ X} \textbf{11}, 011020 (2021); arXiv:1912.08854.
+
+\bibitem{Chung1997}
+F.~R.~K.~Chung,
+\emph{Spectral Graph Theory},
+CBMS Regional Conference Series in Mathematics, Vol.~92, American Mathematical Society, Providence, RI (1997).
+
+\bibitem{GoldmanDalibard2014}
+N.~Goldman and J.~Dalibard,
+``Periodically driven quantum systems: effective Hamiltonians and engineered gauge fields,''
+\emph{Phys.\ Rev.\ X} \textbf{4}, 031027 (2014); arXiv:1404.4373.
+
+\bibitem{HatanoSuzuki2005}
+N.~Hatano and M.~Suzuki,
+``Finding exponential product formulas of higher orders,''
+in \emph{Quantum Annealing and Other Optimization Methods},
+Lecture Notes in Physics, Vol.~679, pp.~37--68, Springer, Berlin (2005).
+
+\bibitem{HornJohnson2013}
+R.~A.~Horn and C.~R.~Johnson,
+\emph{Matrix Analysis}, 2nd ed.,
+Cambridge University Press, Cambridge (2013).
+
+\bibitem{JahnkeLubich2000}
+T.~Jahnke and C.~Lubich,
+``Error bounds for exponential operator splittings,''
+\emph{BIT Numer.\ Math.}\ \textbf{40}, 735--744 (2000).
+
+\bibitem{JLYY2011}
+X.~Jiang, L.-H.~Lim, Y.~Yao, and Y.~Ye,
+``Statistical ranking and combinatorial Hodge theory,''
+\emph{Math.\ Program.}\ \textbf{127}, 203--244 (2011).
+
+\bibitem{Karp1978}
+R.~M.~Karp,
+``A characterization of the minimum cycle mean in a digraph,''
+\emph{Discrete Math.}\ \textbf{23}, 309--311 (1978).
+
+\bibitem{Layden2022}
+D.~Layden,
+``First-order Trotter error from a second-order perspective,''
+\emph{Phys.\ Rev.\ Lett.}\ \textbf{128}, 210501 (2022); arXiv:2107.08032.
+
+\bibitem{Lim2020}
+L.-H.~Lim,
+``Hodge Laplacians on graphs,''
+\emph{SIAM Rev.}\ \textbf{62}, 685--715 (2020).
+
+\bibitem{Lloyd1996}
+S.~Lloyd,
+``Universal quantum simulators,''
+\emph{Science} \textbf{273}, 1073--1078 (1996).
+
+\bibitem{LWFGC2026}
+Z.~Liu, Z.-Y.~Wei, M.~Foss-Feig, A.~V.~Gorshkov, and A.~M.~Childs,
+``Ordering-aware theory of Trotter error,''
+arXiv:2610.03672 (2026).
+
+\bibitem{Rockafellar1984}
+R.~T.~Rockafellar,
+\emph{Network Flows and Monotropic Optimization},
+Wiley, New York (1984).
+
+\bibitem{Schrijver2003}
+A.~Schrijver,
+\emph{Combinatorial Optimization: Polyhedra and Efficiency},
+Algorithms and Combinatorics, Vol.~24, Springer, Berlin (2003).
+
+\bibitem{Strang1968}
+G.~Strang,
+``On the construction and comparison of difference schemes,''
+\emph{SIAM J.\ Numer.\ Anal.}\ \textbf{5}, 506--517 (1968).
+
+\bibitem{Suzuki1991}
+M.~Suzuki,
+``General theory of fractal path integrals with applications to many-body theories and statistical physics,''
+\emph{J.\ Math.\ Phys.}\ \textbf{32}, 400--407 (1991).
+
+\bibitem{TCSGC2020}
+M.~C.~Tran, S.-K.~Chu, Y.~Su, A.~M.~Gorshkov, and A.~M.~Childs,
+``Destructive error interference in product-formula lattice simulation,''
+\emph{Phys.\ Rev.\ Lett.}\ \textbf{124}, 220502 (2020); arXiv:1912.11047.
+
+\bibitem{Trotter1959}
+H.~F.~Trotter,
+``On the product of semi-groups of operators,''
+\emph{Proc.\ Amer.\ Math.\ Soc.}\ \textbf{10}, 545--551 (1959).
+
+\end{thebibliography}
+
+\end{document}
